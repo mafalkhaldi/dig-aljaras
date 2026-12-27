@@ -1,0 +1,433 @@
+{
+  "id": "logos",
+  "name": "شعارات Logo",
+  "description": "تحدي بصري لتخمين العلامات التجارية، الشركات، التطبيقات، والمؤسسات من خلال صور شعاراتها كاملة أو مخفية جزئياً.",
+  "icon": "🎯",
+  "cover": null,
+  "questions": [
+    {
+      "points": 200,
+      "question": "أي شركة يمثلها الشعار؟",
+      "answer": "آبل",
+      "image": "logos/apple"
+    },
+    {
+      "points": 200,
+      "question": "أي علامة رياضية؟",
+      "answer": "نايكي",
+      "image": "logos/nike"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم التطبيق؟",
+      "answer": "سبوتيفاي",
+      "image": "logos/spotify",
+      "hidePart": true
+    },
+    {
+      "points": 400,
+      "question": "أي شركة سيارات؟",
+      "answer": "أودي",
+      "image": "logos/audi",
+      "hidePart": true
+    },
+    {
+      "points": 600,
+      "question": "شنو اسم هالمنصّة؟",
+      "answer": "غيت هب",
+      "image": "logos/github",
+      "hidePart": true
+    },
+    {
+      "points": 600,
+      "question": "أي علامة سيارات؟",
+      "answer": "هيونداي",
+      "image": "logos/hyundai",
+      "hidePart": true
+    }
+  ],
+  "lists": [
+    {
+      "title": "شعارات تطبيقات",
+      "answers": [
+        {
+          "text": "يوتيوب",
+          "image": "logos/youtube"
+        },
+        {
+          "text": "إنستغرام",
+          "aliases": [
+            "انستا",
+            "انستجرام",
+            "انستقرام"
+          ],
+          "image": "logos/instagram"
+        },
+        {
+          "text": "واتساب",
+          "aliases": [
+            "واتس اب",
+            "واتس"
+          ],
+          "image": "logos/whatsapp"
+        },
+        {
+          "text": "سناب شات",
+          "aliases": [
+            "سناب"
+          ],
+          "image": "logos/snapchat"
+        },
+        {
+          "text": "نتفلكس",
+          "aliases": [
+            "نتفليكس"
+          ],
+          "image": "logos/netflix"
+        },
+        {
+          "text": "تيليغرام",
+          "aliases": [
+            "تلجرام",
+            "تلغرام",
+            "تليجرام",
+            "تلقرام"
+          ],
+          "image": "logos/telegram"
+        },
+        {
+          "text": "سبوتيفاي",
+          "image": "logos/spotify"
+        },
+        {
+          "text": "ثريدز",
+          "aliases": [
+            "ثردز",
+            "threads"
+          ],
+          "image": "logos/threads"
+        },
+        {
+          "text": "شازام",
+          "image": "logos/shazam"
+        },
+        {
+          "text": "دولينجو",
+          "aliases": [
+            "دولينغو",
+            "دولينقو"
+          ],
+          "image": "logos/duolingo"
+        }
+      ]
+    },
+    {
+      "title": "شعارات سيارات",
+      "answers": [
+        {
+          "text": "تويوتا",
+          "image": "logos/toyota"
+        },
+        {
+          "text": "مرسيدس",
+          "aliases": [
+            "مرسيدس بنز"
+          ],
+          "image": "logos/mercedes"
+        },
+        {
+          "text": "هوندا",
+          "image": "logos/honda"
+        },
+        {
+          "text": "أودي",
+          "image": "logos/audi"
+        },
+        {
+          "text": "هيونداي",
+          "aliases": [
+            "هونداي"
+          ],
+          "image": "logos/hyundai"
+        },
+        {
+          "text": "تسلا",
+          "image": "logos/tesla"
+        },
+        {
+          "text": "فولكس فاغن",
+          "aliases": [
+            "فولكس واجن",
+            "فولكس",
+            "فولكس واقن",
+            "فولكسفاغن"
+          ],
+          "image": "logos/volkswagen"
+        },
+        {
+          "text": "شفروليه",
+          "aliases": [
+            "شفر",
+            "شيفروليه"
+          ],
+          "image": "logos/chevrolet"
+        },
+        {
+          "text": "ميتسوبيشي",
+          "aliases": [
+            "متسوبيشي"
+          ],
+          "image": "logos/mitsubishi"
+        },
+        {
+          "text": "رينو",
+          "image": "logos/renault"
+        }
+      ]
+    },
+    {
+      "title": "شعارات تقنية",
+      "answers": [
+        {
+          "text": "آبل",
+          "aliases": [
+            "ابل",
+            "ايفون"
+          ],
+          "image": "logos/apple"
+        },
+        {
+          "text": "غوغل",
+          "aliases": [
+            "جوجل",
+            "قوقل"
+          ],
+          "image": "logos/google"
+        },
+        {
+          "text": "أندرويد",
+          "image": "logos/android"
+        },
+        {
+          "text": "هواوي",
+          "image": "logos/huawei"
+        },
+        {
+          "text": "شاومي",
+          "image": "logos/xiaomi"
+        },
+        {
+          "text": "إنفيديا",
+          "aliases": [
+            "نفيديا"
+          ],
+          "image": "logos/nvidia"
+        },
+        {
+          "text": "ويكيبيديا",
+          "image": "logos/wikipedia"
+        },
+        {
+          "text": "موتورولا",
+          "image": "logos/motorola"
+        },
+        {
+          "text": "غيت هب",
+          "aliases": [
+            "جيت هاب",
+            "قت هب",
+            "جت هب"
+          ],
+          "image": "logos/github"
+        },
+        {
+          "text": "لينكس",
+          "image": "logos/linux"
+        }
+      ]
+    },
+    {
+      "title": "شعارات منصات وألعاب",
+      "answers": [
+        {
+          "text": "فيسبوك",
+          "aliases": [
+            "فيس بوك",
+            "فيس"
+          ],
+          "image": "logos/facebook"
+        },
+        {
+          "text": "تيك توك",
+          "image": "logos/tiktok"
+        },
+        {
+          "text": "بلايستيشن",
+          "aliases": [
+            "بلاي ستيشن",
+            "سوني بلايستيشن"
+          ],
+          "image": "logos/playstation"
+        },
+        {
+          "text": "إكس",
+          "aliases": [
+            "تويتر",
+            "X"
+          ],
+          "image": "logos/x"
+        },
+        {
+          "text": "ماسنجر",
+          "aliases": [
+            "مسنجر"
+          ],
+          "image": "logos/messenger"
+        },
+        {
+          "text": "ستيم",
+          "image": "logos/steam"
+        },
+        {
+          "text": "ديسكورد",
+          "image": "logos/discord"
+        },
+        {
+          "text": "تويتش",
+          "image": "logos/twitch"
+        },
+        {
+          "text": "بنترست",
+          "aliases": [
+            "بينترست"
+          ],
+          "image": "logos/pinterest"
+        },
+        {
+          "text": "رديت",
+          "aliases": [
+            "ريديت"
+          ],
+          "image": "logos/reddit"
+        }
+      ]
+    },
+    {
+      "title": "شعارات أكل ورياضة",
+      "answers": [
+        {
+          "text": "ماكدونالدز",
+          "aliases": [
+            "ماك",
+            "ماكدونالد"
+          ],
+          "image": "logos/mcdonalds"
+        },
+        {
+          "text": "نايكي",
+          "aliases": [
+            "نايك"
+          ],
+          "image": "logos/nike"
+        },
+        {
+          "text": "أديداس",
+          "image": "logos/adidas"
+        },
+        {
+          "text": "ستاربكس",
+          "image": "logos/starbucks"
+        },
+        {
+          "text": "بوما",
+          "image": "logos/puma"
+        },
+        {
+          "text": "جوردن",
+          "aliases": [
+            "جوردان",
+            "اير جوردن"
+          ],
+          "image": "logos/jordan"
+        },
+        {
+          "text": "أندر آرمور",
+          "aliases": [
+            "اندر ارمر"
+          ],
+          "image": "logos/underarmour"
+        },
+        {
+          "text": "تاكو بيل",
+          "image": "logos/tacobell"
+        },
+        {
+          "text": "ريبوك",
+          "image": "logos/reebok"
+        },
+        {
+          "text": "نيو بالانس",
+          "image": "logos/newbalance"
+        }
+      ]
+    },
+    {
+      "title": "شعارات متنوعة",
+      "answers": [
+        {
+          "text": "كروم",
+          "aliases": [
+            "جوجل كروم",
+            "قوقل كروم",
+            "غوغل كروم"
+          ],
+          "image": "logos/googlechrome"
+        },
+        {
+          "text": "بلوتوث",
+          "image": "logos/bluetooth"
+        },
+        {
+          "text": "جيميل",
+          "image": "logos/gmail"
+        },
+        {
+          "text": "ماستركارد",
+          "aliases": [
+            "ماستر كارد",
+            "ماستر"
+          ],
+          "image": "logos/mastercard"
+        },
+        {
+          "text": "باي بال",
+          "image": "logos/paypal"
+        },
+        {
+          "text": "فايرفوكس",
+          "image": "logos/firefoxbrowser"
+        },
+        {
+          "text": "إير بي إن بي",
+          "aliases": [
+            "ايربنب",
+            "ار بي ان بي"
+          ],
+          "image": "logos/airbnb"
+        },
+        {
+          "text": "ساوند كلاود",
+          "image": "logos/soundcloud"
+        },
+        {
+          "text": "تريب أدفايزر",
+          "image": "logos/tripadvisor"
+        },
+        {
+          "text": "لوفتهانزا",
+          "image": "logos/lufthansa"
+        }
+      ]
+    }
+  ]
+}

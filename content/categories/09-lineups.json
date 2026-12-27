@@ -1,0 +1,49 @@
+{
+  "id": "lineups",
+  "name": "تشكيلات",
+  "description": "تحدي بصري بالكامل؛ تخمين المباراة أو الفريق أو الموسم من خلال صورة التشكيلة الأساسية وأماكن اللاعبين في الملعب أو إخفاء أسماء بعضهم.",
+  "icon": "🥅",
+  "cover": "photos/Anfield",
+  "questions": [
+    {
+      "points": 200,
+      "question": "أي نادٍ تمثّله التشكيلة؟",
+      "answer": "ريال مدريد",
+      "lineup": "real-madrid-2024"
+    },
+    {
+      "points": 200,
+      "question": "أي نادٍ تمثّله التشكيلة؟",
+      "answer": "مانشستر سيتي",
+      "lineup": "manchester-city-2023"
+    },
+    {
+      "points": 400,
+      "question": "من الحارس المخفي في نهائي ٢٠٢٢؟",
+      "answer": "أليسون بيكر",
+      "lineup": "liverpool-2022",
+      "hiddenPlayer": 0
+    },
+    {
+      "points": 400,
+      "question": "من المهاجم المخفي في نهائي ٢٠٢٤؟",
+      "answer": "نيكلاس فولكروغ",
+      "lineup": "dortmund-2024",
+      "hiddenPlayer": 10
+    },
+    {
+      "points": 600,
+      "question": "من واجه هذه التشكيلة في نهائي الأبطال ٢٠٢٣؟",
+      "answer": "مانشستر سيتي",
+      "lineup": "inter-2023"
+    },
+    {
+      "points": 600,
+      "question": "من الظهير الأيسر المخفي في نهائي ٢٠٢٢؟",
+      "answer": "فيرلان ميندي",
+      "lineup": "real-madrid-2022",
+      "hiddenPlayer": 1
+    }
+  ],
+  "listFromLineups": true
+}

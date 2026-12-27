@@ -1,0 +1,350 @@
+{
+  "id": "flags",
+  "name": "أعلام الدول",
+  "description": "تحدي بصري لمعرفة الدول من خلال صور أعلامها، أو جزء مخفي من العلم، أو ألوانه ورموزه الدقيقة.",
+  "icon": "🚩",
+  "cover": "flags/br",
+  "questions": [
+    {
+      "points": 200,
+      "question": "علم أي دولة؟",
+      "answer": "اليابان",
+      "image": "flags/jp"
+    },
+    {
+      "points": 200,
+      "question": "علم أي دولة؟",
+      "answer": "البرازيل",
+      "image": "flags/br"
+    },
+    {
+      "points": 400,
+      "question": "علم أي دولة؟",
+      "answer": "سويسرا",
+      "image": "flags/ch",
+      "hidePart": true
+    },
+    {
+      "points": 400,
+      "question": "علم أي دولة؟",
+      "answer": "كندا",
+      "image": "flags/ca",
+      "hidePart": true
+    },
+    {
+      "points": 600,
+      "question": "علم أي دولة؟",
+      "answer": "بوتان",
+      "image": "flags/bt",
+      "hidePart": true
+    },
+    {
+      "points": 600,
+      "question": "علم أي دولة؟",
+      "answer": "نيبال",
+      "image": "flags/np",
+      "hidePart": true
+    }
+  ],
+  "lists": [
+    {
+      "title": "أعلام خليجية وعربية",
+      "answers": [
+        {
+          "text": "الكويت",
+          "image": "flags/kw"
+        },
+        {
+          "text": "السعودية",
+          "aliases": [
+            "المملكة العربية السعودية"
+          ],
+          "image": "flags/sa"
+        },
+        {
+          "text": "قطر",
+          "image": "flags/qa"
+        },
+        {
+          "text": "الإمارات",
+          "aliases": [
+            "الإمارات العربية المتحدة"
+          ],
+          "image": "flags/ae"
+        },
+        {
+          "text": "مصر",
+          "image": "flags/eg"
+        },
+        {
+          "text": "عمان",
+          "image": "flags/om"
+        },
+        {
+          "text": "العراق",
+          "image": "flags/iq"
+        },
+        {
+          "text": "البحرين",
+          "image": "flags/bh"
+        },
+        {
+          "text": "الأردن",
+          "image": "flags/jo"
+        },
+        {
+          "text": "تونس",
+          "image": "flags/tn"
+        }
+      ]
+    },
+    {
+      "title": "أعلام عربية",
+      "answers": [
+        {
+          "text": "فلسطين",
+          "image": "flags/ps"
+        },
+        {
+          "text": "لبنان",
+          "image": "flags/lb"
+        },
+        {
+          "text": "المغرب",
+          "image": "flags/ma"
+        },
+        {
+          "text": "الجزائر",
+          "image": "flags/dz"
+        },
+        {
+          "text": "ليبيا",
+          "image": "flags/ly"
+        },
+        {
+          "text": "السودان",
+          "image": "flags/sd"
+        },
+        {
+          "text": "اليمن",
+          "image": "flags/ye"
+        },
+        {
+          "text": "الصومال",
+          "image": "flags/so"
+        },
+        {
+          "text": "موريتانيا",
+          "image": "flags/mr"
+        },
+        {
+          "text": "جيبوتي",
+          "image": "flags/dj"
+        }
+      ]
+    },
+    {
+      "title": "أعلام أوروبية (١)",
+      "answers": [
+        {
+          "text": "فرنسا",
+          "image": "flags/fr"
+        },
+        {
+          "text": "إيطاليا",
+          "image": "flags/it"
+        },
+        {
+          "text": "ألمانيا",
+          "image": "flags/de"
+        },
+        {
+          "text": "بريطانيا",
+          "aliases": [
+            "المملكة المتحدة",
+            "إنجلترا",
+            "UK"
+          ],
+          "image": "flags/gb"
+        },
+        {
+          "text": "إسبانيا",
+          "image": "flags/es"
+        },
+        {
+          "text": "البرتغال",
+          "image": "flags/pt"
+        },
+        {
+          "text": "هولندا",
+          "aliases": [
+            "نذرلاند"
+          ],
+          "image": "flags/nl"
+        },
+        {
+          "text": "بلجيكا",
+          "image": "flags/be"
+        },
+        {
+          "text": "اليونان",
+          "image": "flags/gr"
+        },
+        {
+          "text": "النمسا",
+          "image": "flags/at"
+        }
+      ]
+    },
+    {
+      "title": "أعلام أوروبية (٢)",
+      "answers": [
+        {
+          "text": "السويد",
+          "image": "flags/se"
+        },
+        {
+          "text": "سويسرا",
+          "image": "flags/ch"
+        },
+        {
+          "text": "أوكرانيا",
+          "image": "flags/ua"
+        },
+        {
+          "text": "النرويج",
+          "image": "flags/no"
+        },
+        {
+          "text": "الدنمارك",
+          "image": "flags/dk"
+        },
+        {
+          "text": "بولندا",
+          "image": "flags/pl"
+        },
+        {
+          "text": "كرواتيا",
+          "image": "flags/hr"
+        },
+        {
+          "text": "فنلندا",
+          "image": "flags/fi"
+        },
+        {
+          "text": "أيرلندا",
+          "image": "flags/ie"
+        },
+        {
+          "text": "التشيك",
+          "aliases": [
+            "تشيكيا"
+          ],
+          "image": "flags/cz"
+        }
+      ]
+    },
+    {
+      "title": "أعلام آسيوية",
+      "answers": [
+        {
+          "text": "الصين",
+          "image": "flags/cn"
+        },
+        {
+          "text": "تركيا",
+          "image": "flags/tr"
+        },
+        {
+          "text": "الهند",
+          "image": "flags/in"
+        },
+        {
+          "text": "كوريا الجنوبية",
+          "aliases": [
+            "كوريا"
+          ],
+          "image": "flags/kr"
+        },
+        {
+          "text": "باكستان",
+          "image": "flags/pk"
+        },
+        {
+          "text": "اليابان",
+          "image": "flags/jp"
+        },
+        {
+          "text": "ماليزيا",
+          "image": "flags/my"
+        },
+        {
+          "text": "إندونيسيا",
+          "aliases": [
+            "أندونيسيا"
+          ],
+          "image": "flags/id"
+        },
+        {
+          "text": "فيتنام",
+          "image": "flags/vn"
+        },
+        {
+          "text": "تايلاند",
+          "image": "flags/th"
+        }
+      ]
+    },
+    {
+      "title": "أعلام من أمريكا وأفريقيا وأستراليا",
+      "answers": [
+        {
+          "text": "أمريكا",
+          "aliases": [
+            "الولايات المتحدة",
+            "الولايات المتحدة الأمريكية",
+            "الولايات",
+            "USA"
+          ],
+          "image": "flags/us"
+        },
+        {
+          "text": "البرازيل",
+          "image": "flags/br"
+        },
+        {
+          "text": "الأرجنتين",
+          "image": "flags/ar"
+        },
+        {
+          "text": "كندا",
+          "image": "flags/ca"
+        },
+        {
+          "text": "المكسيك",
+          "image": "flags/mx"
+        },
+        {
+          "text": "أستراليا",
+          "image": "flags/au"
+        },
+        {
+          "text": "جنوب أفريقيا",
+          "image": "flags/za"
+        },
+        {
+          "text": "نيجيريا",
+          "image": "flags/ng"
+        },
+        {
+          "text": "غانا",
+          "image": "flags/gh"
+        },
+        {
+          "text": "كينيا",
+          "image": "flags/ke"
+        }
+      ]
+    }
+  ]
+}
