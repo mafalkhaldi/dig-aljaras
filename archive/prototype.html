@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لعبة المسابقات التجريبية — الأسئلة + أول 10</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Cairo', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #0f2f3f 0%, #091722 48%, #060d14 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+    }
+    .glass {
+      background: rgba(15, 31, 46, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(10px);
+    }
+    .gold-grad {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+    }
+    .emerald-grad {
+      background: linear-gradient(135deg, #059669 0%, #10b981 55%, #047857 100%);
+    }
+    .card-active-team {
+      box-shadow: 0 0 0 2px #fbbf24, 0 12px 30px -10px rgba(245, 158, 11, 0.35);
+    }
+    .slot-revealed {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .timer-pulse {
+      animation: pulseWarn 0.8s ease-in-out infinite;
+    }
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-400/30">
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full text-sm font-bold shadow-xl border border-white/15 transition-all"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 glass border-b border-slate-700/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl gold-grad flex items-center justify-center text-slate-950 font-black text-lg shadow-lg">
+          م
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight text-white">لعبة المسابقات التجريبية</h1>
+          <p class="text-[11px] sm:text-xs text-slate-300">25 فئة • 47 باكاً • الأسئلة + أول 10</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button id="nav-home" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-400 text-slate-950">الرئيسية</button>
+        <button id="nav-questions" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-slate-800/80 text-slate-200 hover:bg-slate-700">لعبة الأسئلة</button>
+        <button id="nav-top10" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-slate-800/80 text-slate-200 hover:bg-slate-700">أول 10</button>
+        <button id="nav-catalog" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-slate-800/80 text-slate-200 hover:bg-slate-700">دليل الفئات (25)</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-sound" title="تفعيل/كتم الصوت" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600/50">🔊 صوت</button>
+        <button id="btn-admin-toggle" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-900/60 text-emerald-200 hover:bg-emerald-800/70 border border-emerald-500/40">🔒 لوحة المشرف</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Teams Scoreboard Strip -->
+  <section class="max-w-6xl mx-auto px-4 pt-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div id="team-card-0" class="glass rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 transition cursor-pointer card-active-team">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-3 h-10 rounded-full bg-amber-400 shrink-0"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <input id="team-name-0" type="text" value="الفريق الأول" class="bg-transparent font-extrabold text-sm sm:text-base text-white focus:outline-none focus:border-b border-amber-400 w-32 sm:w-40" />
+              <span id="team-turn-0" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/30">الدور</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">وسائل متبقية: <span id="team-life-count-0" class="text-amber-300 font-bold">4</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button data-score-team="0" data-score-delta="-100" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">−</button>
+          <div id="team-score-0" class="text-2xl sm:text-3xl font-black text-amber-300 tabular-nums min-w-[64px] text-center">0</div>
+          <button data-score-team="0" data-score-delta="100" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">+</button>
+        </div>
+      </div>
+
+      <div id="team-card-1" class="glass rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-3 transition cursor-pointer">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-3 h-10 rounded-full bg-emerald-400 shrink-0"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <input id="team-name-1" type="text" value="الفريق الثاني" class="bg-transparent font-extrabold text-sm sm:text-base text-white focus:outline-none focus:border-b border-emerald-400 w-32 sm:w-40" />
+              <span id="team-turn-1" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">الدور</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">وسائل متبقية: <span id="team-life-count-1" class="text-emerald-300 font-bold">4</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button data-score-team="1" data-score-delta="-100" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">−</button>
+          <div id="team-score-1" class="text-2xl sm:text-3xl font-black text-emerald-300 tabular-nums min-w-[64px] text-center">0</div>
+          <button data-score-team="1" data-score-delta="100" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-5 pb-20">
+    <!-- HOME VIEW -->
+    <div id="view-home" class="space-y-5">
+      <div class="glass rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-amber-400/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+        <div class="relative max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold mb-4">
+            نسخة تجريبية موثّقة • فصل كامل بين شاشة اللاعب ولوحة المشرف
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-black text-white leading-snug mb-3">
+            جرّب نظام <span class="text-amber-300">الأسئلة</span> و<span class="text-emerald-300">أول 10</span> بمحتوى رسمي مُتحقّق منه
+          </h2>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+            تضم هذه النسخة التجريبية <strong class="text-white">باك أسئلة الكويت الكامل (30 سؤالاً)</strong> موثقاً من كونا والديوان الأميري وبنك الكويت المركزي والبوابة الرسمية، بالإضافة إلى <strong class="text-white">تحدّيَيْ أول 10 موثقَين</strong> (الأمم المتحدة وUEFA) لتجربة آلية النقاط التصاعدية من 100 إلى 1000 نقطة.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button id="home-start-questions" class="px-6 py-3 rounded-xl gold-grad text-slate-950 font-black text-sm sm:text-base shadow-lg hover:brightness-110 transition">ابدأ لعبة الأسئلة (30 سؤالاً)</button>
+            <button id="home-start-top10" class="px-6 py-3 rounded-xl emerald-grad text-white font-black text-sm sm:text-base shadow-lg hover:brightness-110 transition">ابدأ لعبة أول 10 (تحدّيان)</button>
+            <button id="home-open-catalog" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/60 text-slate-100 font-bold text-sm sm:text-base transition">استعرض الفئات الـ25</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass rounded-2xl p-5">
+          <div class="text-amber-300 font-black text-2xl mb-1">25 فئة / 47 باكاً</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">22 فئة بنمطَي الأسئلة وأول 10، و3 فئات للأسئلة فقط (الشعر النبطي، المسلسلات التاريخية، الصحابة).</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-emerald-300 font-black text-2xl mb-1">100 ← 1000 نقطة</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">في نمط أول 10 تُخفى الإجابات العشر المرتّبة مسبقاً بمعيار موثّق، وتظهر في موقعها مع تلميحين تدريجيين.</p>
+        </div>
+        <div class="glass rounded-2xl p-5">
+          <div class="text-sky-300 font-black text-2xl mb-1">لوحة مشرف منفصلة</div>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">افتح «لوحة المشرف» في أي لحظة لمراجعة الإجابة والشرح والمصدر الرسمي ورابطه والسنة المرجعية وحالة الاعتماد.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUESTIONS MODE VIEW -->
+    <div id="view-questions" class="hidden space-y-4">
+      <!-- Top Controls -->
+      <div class="glass rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-400">الصعوبة:</span>
+          <button data-q-filter="all" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950">الكل (30)</button>
+          <button data-q-filter="سهل" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">سهل (10)</button>
+          <button data-q-filter="متوسط" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">متوسط (12)</button>
+          <button data-q-filter="صعب" class="q-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">صعب (8)</button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="q-timer-select" class="bg-slate-900 border border-slate-600/60 rounded-lg px-2 py-1 text-xs font-bold text-slate-200">
+            <option value="30">30 ثانية</option>
+            <option value="45" selected>45 ثانية</option>
+            <option value="60">60 ثانية</option>
+          </select>
+          <div id="q-timer-display" class="min-w-[60px] text-center font-black text-lg tabular-nums text-amber-300 bg-slate-900/90 px-3 py-1 rounded-lg border border-slate-700">45</div>
+          <button id="q-timer-start" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">تشغيل</button>
+          <button id="q-timer-reset" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">إعادة</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-800/80 rounded-full overflow-hidden">
+        <div id="q-progress-bar" class="h-full gold-grad transition-all duration-300" style="width: 3.3%;"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="glass rounded-3xl p-5 sm:p-8 space-y-5 relative overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="q-badge-num" class="px-3 py-1 rounded-full bg-slate-800 text-slate-200 text-xs font-extrabold border border-slate-600/50">سؤال 1 / 30</span>
+            <span class="px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 text-xs font-bold border border-sky-400/30">فئة: الكويت</span>
+            <span id="q-badge-type" class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 text-xs font-bold border border-purple-400/30">معلومات مباشرة</span>
+            <span id="q-badge-diff" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold border border-emerald-400/30">سهل</span>
+          </div>
+          <div id="q-badge-points" class="px-3.5 py-1 rounded-full gold-grad text-slate-950 text-xs sm:text-sm font-black shadow">200 نقطة</div>
+        </div>
+
+        <!-- Masked Visual Slot (for Image Questions) -->
+        <div id="q-visual-box" class="hidden rounded-2xl border border-amber-400/30 bg-slate-900/90 p-5 text-center space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold">
+            تحدٍّ بصري (نموذج صورة مخفية جزئياً)
+          </div>
+          <div id="q-visual-desc" class="text-sm text-slate-200 max-w-xl mx-auto"></div>
+          <div id="q-visual-mask" class="relative mx-auto max-w-md h-36 rounded-xl bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 border border-dashed border-amber-400/50 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-[repeating-linear-gradient(45deg,rgba(251,191,36,0.08),rgba(251,191,36,0.08)_12px,transparent_12px,transparent_24px)]"></div>
+            <div class="relative z-10 px-4">
+              <div class="text-amber-300 font-extrabold text-sm">موضع الصورة الرسمية الموثقة</div>
+              <div class="text-[11px] text-slate-400 mt-1">تُدرج هنا الصورة الحقيقية مع إخفاء جزء منها قبل الإجابة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Text -->
+        <h2 id="q-text" class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white leading-relaxed text-center py-4"></h2>
+
+        <!-- Interactive Options (for MC / True-False) -->
+        <div id="q-options" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl mx-auto"></div>
+
+        <!-- Revealed Answer Box -->
+        <div id="q-answer-box" class="hidden rounded-2xl bg-emerald-950/70 border border-emerald-400/40 p-4 sm:p-5 text-center space-y-2 slot-revealed">
+          <div class="text-xs font-bold text-emerald-300 uppercase tracking-wide">الإجابة الصحيحة</div>
+          <div id="q-answer-text" class="text-xl sm:text-2xl font-black text-white"></div>
+          <p id="q-answer-exp" class="text-xs sm:text-sm text-emerald-100/90 max-w-2xl mx-auto leading-relaxed"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <button data-award-team="0" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs sm:text-sm transition">احتساب النقاط للفريق الأول</button>
+            <button data-award-team="1" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm transition">احتساب النقاط للفريق الثاني</button>
+            <button id="q-award-none" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition">لا أحد (بدون نقاط)</button>
+          </div>
+        </div>
+
+        <!-- Lifelines Bar -->
+        <div class="border-t border-slate-700/60 pt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-slate-400">وسائل مساعدة <span id="active-team-label" class="text-amber-300">الفريق الأول</span>:</span>
+            <button id="life-5050" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-900/60 hover:bg-indigo-800/80 text-indigo-200 border border-indigo-400/30 disabled:opacity-35 disabled:cursor-not-allowed">حذف إجابتين</button>
+            <button id="life-time" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-900/60 hover:bg-sky-800/80 text-sky-200 border border-sky-400/30 disabled:opacity-35 disabled:cursor-not-allowed">+15 ثانية</button>
+            <button id="life-double" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-900/60 hover:bg-amber-800/80 text-amber-200 border border-amber-400/30 disabled:opacity-35 disabled:cursor-not-allowed">دبل النقاط ×2</button>
+            <button id="life-skip" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-900/60 hover:bg-rose-800/80 text-rose-200 border border-rose-400/30 disabled:opacity-35 disabled:cursor-not-allowed">تخطي السؤال</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="q-btn-prev" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold">السابق</button>
+            <button id="q-btn-reveal" class="px-4 py-2 rounded-xl gold-grad text-slate-950 text-xs sm:text-sm font-black shadow">إظهار الإجابة</button>
+            <button id="q-btn-next" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold">التالي</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP 10 MODE VIEW -->
+    <div id="view-top10" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-slate-400">اختر التحدّي:</span>
+          <button data-t10-idx="0" class="t10-switch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">أكبر 10 دول مساحةً</button>
+          <button data-t10-idx="1" class="t10-switch-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-slate-700">أكثر 10 أندية فوزاً في دوري الأبطال</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="t10-timer-display" class="min-w-[60px] text-center font-black text-lg tabular-nums text-emerald-300 bg-slate-900/90 px-3 py-1 rounded-lg border border-slate-700">120</div>
+          <button id="t10-timer-start" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white">تشغيل</button>
+          <button id="t10-timer-reset" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">إعادة</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="text-center space-y-2">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span id="t10-cat-badge" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold border border-emerald-400/30">جغرافيا • أول 10</span>
+            <span id="t10-year-badge" class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-bold border border-slate-600/40">السنة المرجعية: 2024</span>
+          </div>
+          <h2 id="t10-question" class="text-xl sm:text-2xl font-black text-white leading-snug"></h2>
+          <p id="t10-criteria" class="text-xs sm:text-sm text-slate-400"></p>
+        </div>
+
+        <!-- Guess Bar -->
+        <form id="t10-form" class="max-w-2xl mx-auto flex gap-2">
+          <input id="t10-guess-input" type="text" placeholder="اكتب تخمينك هنا (مثال: روسيا، كندا...)" class="flex-1 bg-slate-900/90 border border-slate-600/70 focus:border-emerald-400 focus:outline-none rounded-xl px-4 py-2.5 text-sm sm:text-base text-white placeholder-slate-500" />
+          <button type="submit" class="px-5 py-2.5 rounded-xl emerald-grad text-white font-black text-sm hover:brightness-110 transition shrink-0">تحقق</button>
+        </form>
+
+        <!-- Hints -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="t10-hint-1-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-900/50 hover:bg-amber-800/70 text-amber-200 border border-amber-400/30">إظهار التلميح الأول</button>
+          <button id="t10-hint-2-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-900/50 hover:bg-amber-800/70 text-amber-200 border border-amber-400/30">إظهار التلميح الثاني</button>
+          <button id="t10-switch-turn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">تبديل الدور</button>
+          <button id="t10-reveal-all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30">كشف جميع الإجابات</button>
+        </div>
+
+        <div id="t10-hints-area" class="space-y-2 max-w-2xl mx-auto"></div>
+
+        <!-- 10 Ranked Grid -->
+        <div id="t10-board" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"></div>
+      </div>
+    </div>
+
+    <!-- CATALOG VIEW (25 Categories / 47 Packs) -->
+    <div id="view-catalog" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-black text-white">الهيكل المعتمد: 25 فئة و47 باكاً</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">22 فئة بنمطَي الأسئلة واللستة (44 باكاً) + 3 فئات بنمط الأسئلة فقط (3 باكات).</p>
+        </div>
+        <button id="catalog-go-kuwait" class="px-4 py-2 rounded-xl gold-grad text-slate-950 font-black text-xs sm:text-sm">جرّب باك الكويت المعتمد</button>
+      </div>
+      <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </div>
+  </main>
+
+  <!-- Supervisor / Admin Slide-over Panel -->
+  <aside id="admin-panel" class="fixed top-0 left-0 h-full w-full max-w-md z-40 glass border-r border-emerald-400/30 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-slate-700/70 flex items-center justify-between">
+      <div>
+        <h3 class="font-black text-emerald-300 text-base">لوحة المشرف والتحقق</h3>
+        <p class="text-[11px] text-slate-400">معلومات منفصلة تماماً عن شاشة اللاعب</p>
+      </div>
+      <button id="btn-admin-close" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
+    </div>
+    <div id="admin-body" class="p-4 overflow-y-auto space-y-4 flex-1 text-sm"></div>
+  </aside>
+
+  <script>
+    // ---------- Verified Kuwait Questions Pack (30 questions) ----------
+    const QUESTIONS = [
+      { id: 1, type: "معلومات مباشرة", diff: "سهل", pts: 200, text: "في أي تاريخ أُعلن استقلال دولة الكويت وإلغاء معاهدة الحماية البريطانية لعام 1899؟", answer: "19 يونيو 1961", exp: "أعلن الأمير الراحل الشيخ عبد الله السالم الصباح في هذا التاريخ انتهاء معاهدة الحماية البريطانية (الموقّعة في 23 يناير 1899) وتوقيع وثيقة استقلال الكويت.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=2507763", year: "1961", status: "معتمد" },
+      { id: 2, type: "أكمل العبارة أو البيت", diff: "سهل", pts: 200, text: "أكمل مطلع النشيد الوطني الكويتي الذي كتب كلماته الشاعر أحمد مشاري العدواني: «وطني الكويت سلمت للمجد، وعلى جبينك ........»", answer: "طالع السعد", exp: "كتب كلماته الشاعر أحمد مشاري العدواني ولحّنه إبراهيم الصولة، وأُذيع للمرة الأولى عام 1978.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/DayEvent?month=02&day=25", year: "1978", status: "معتمد" },
+      { id: 3, type: "اختيار من متعدد", diff: "سهل", pts: 200, text: "ما العملة التي كانت متداولة في الكويت قبل طرح الدينار الكويتي للتداول في 1 أبريل 1961؟", options: ["الجنيه المصري", "الروبية الهندية", "الريال العثماني", "الدرهم الفارسي"], correctIdx: 1, answer: "الروبية الهندية", exp: "أُقر قانون النقد الكويتي بموجب المرسوم الأميري (41) لعام 1960، وطُرح الدينار الكويتي في 1 أبريل 1961 ليحل محل الروبية الهندية المتداولة آنذاك.", source: "بنك الكويت المركزي", url: "https://www.cbk.gov.kw/ar/banknotes-and-coins/banknotes/first-issue", year: "1961", status: "معتمد" },
+      { id: 4, type: "صور وشعارات", diff: "سهل", pts: 200, isVisual: true, visualNote: "معلم وطني في مدينة الكويت — يُخفى الجزء العلوي من البرج الرئيسي والكرة الكاشفة.", text: "ما اسم هذا المعلم الكويتي الذي افتُتح عام 1979 ويتكون من ثلاثة أبراج مستوحاة من التراث الكويتي؟", answer: "أبراج الكويت", exp: "أشكالها المعمارية مستوحاة من التراث الكويتي: المبخر والمرش والمكحلة، وافتُتحت رسمياً عام 1979.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticlePrintPage.aspx?id=2699386&mode=DOC&language=ar", year: "1979", status: "معتمد" },
+      { id: 5, type: "صح أو خطأ", diff: "سهل", pts: 200, text: "يُصادف يوم 26 فبراير من كل عام ذكرى تحرير دولة الكويت (عام 1991).", options: ["صح", "خطأ"], correctIdx: 0, answer: "صح", exp: "حُرّرت دولة الكويت في 26 فبراير 1991 بعد احتلال دام 208 أيام.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=3139503", year: "1991", status: "معتمد" },
+      { id: 6, type: "تعرف على الشخصيات والأماكن", diff: "سهل", pts: 200, text: "ما اسم أول مدرسة نظامية في تاريخ الكويت، افتُتحت عام 1911 تيمناً بالشيخ مبارك الصباح؟", answer: "المدرسة المباركية", exp: "افتُتحت في 22 ديسمبر 1911 بتبرعات من رجالات الكويت، وتُعد باكورة التعليم النظامي في البلاد.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=3018423", year: "1911", status: "معتمد" },
+      { id: 7, type: "معلومات مباشرة", diff: "سهل", pts: 200, text: "كم عدد محافظات دولة الكويت وفق التقسيم الإداري الرسمي؟", answer: "6 محافظات", exp: "هي العاصمة، الجهراء، حولي، الفروانية، مبارك الكبير، والأحمدي.", source: "البوابة الإلكترونية الرسمية لدولة الكويت", url: "https://e.gov.kw/sites/kgoarabic/Pages/Visitors/AboutKuwait/KuwaitAtaGlaneTopography.aspx", year: "2026", status: "معتمد" },
+      { id: 8, type: "صور وشعارات", diff: "سهل", pts: 200, isVisual: true, visualNote: "قصر حكم كويتي — يُخفى النصف السفلي والمباني الجانبية مع إظهار جزء من برج الساعة ذي القبة الذهبية.", text: "ما اسم قصر الحكم الذي يُعد المقر الرسمي لحضرة صاحب السمو أمير البلاد وولي العهد ومجلس الوزراء؟", answer: "قصر السيف (قصر السيف العامر)", exp: "شُيّد عام 1904 في عهد الشيخ مبارك الكبير، وهو قصر الحكم والمقر الرسمي للأمير وولي العهد ومجلس الوزراء.", source: "ديوان سمو ولي العهد", url: "https://cpd.gov.kw/Ar/SeifPalace.aspx", year: "1904", status: "معتمد" },
+      { id: 9, type: "أرقام وتواريخ وإحصائيات", diff: "سهل", pts: 200, text: "كم عدد الجزر التابعة لدولة الكويت؟", answer: "9 جزر", exp: "فيلكا، بوبيان، مسكان، وربة، عوهة، أم المرادم، أم النمل، كبر، وقاروه.", source: "البوابة الإلكترونية الرسمية لدولة الكويت", url: "https://e.gov.kw/sites/kgoarabic/Pages/Visitors/AboutKuwait/KuwaitAtaGlaneTopography.aspx", year: "2026", status: "معتمد" },
+      { id: 10, type: "اختيار من متعدد", diff: "سهل", pts: 200, text: "أيّ جزيرة تُعد أكبر الجزر الكويتية مساحةً؟", options: ["فيلكا", "وربة", "بوبيان", "أم النمل"], correctIdx: 2, answer: "بوبيان", exp: "تبلغ مساحتها نحو 683 كم² وتمثل قرابة 5% من المساحة الكلية لدولة الكويت، وتقع في الشمال الشرقي.", source: "البوابة الإلكترونية الرسمية لدولة الكويت", url: "https://e.gov.kw/sites/kgoarabic/Pages/Visitors/AboutKuwait/KuwaitAtaGlaneTopography.aspx", year: "2026", status: "معتمد" },
+
+      { id: 11, type: "أرقام وتواريخ وإحصائيات", diff: "متوسط", pts: 400, text: "في أي تاريخ صُدّرت أول شحنة نفط كويتية إلى الخارج؟", answer: "30 يونيو 1946", exp: "جاء تصدير أول شحنة بعد اكتشاف النفط بكميات تجارية في بئر برقان في فبراير 1938.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=3212171", year: "1946", status: "معتمد" },
+      { id: 12, type: "أكمل العبارة أو البيت", diff: "متوسط", pts: 400, text: "استوحيت ألوان علم الكويت الأربعة من بيت الشاعر صفي الدين الحلي: «بيض صنائعنا سود وقائعنا / خضر مرابعنا ........»", answer: "حمر مواضينا", exp: "منه استُمدت ألوان علم الاستقلال الأربعة: الأبيض والأسود والأخضر والأحمر.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticleDetails.aspx?id=2577710&language=ar", year: "1961", status: "معتمد" },
+      { id: 13, type: "تعرف على الشخصيات والأماكن", diff: "متوسط", pts: 400, text: "مَن هو أول حاكم لدولة الكويت من أسرة آل صباح، والذي بايعه أهل الكويت عام 1718م وفقاً للديوان الأميري؟", answer: "الشيخ صباح بن جابر (صباح الأول)", exp: "يوثّق الديوان الأميري مبايعته كأول حاكم للكويت عام 1718م (وحكم حتى 1762م). وتذكر بعض المصادر التاريخية تواريخ أخرى مثل 1752م أو 1756م.", source: "الديوان الأميري", url: "https://www.da.gov.kw/ar/the-rulers/kuwait-first-ruler/", year: "1718", status: "معتمد" },
+      { id: 14, type: "صور وشعارات", diff: "متوسط", pts: 400, isVisual: true, visualNote: "شعار دولة الكويت الرسمي — تُخفى السفينة الموجودة وسط الأمواج.", text: "ما نوع السفينة الكويتية التقليدية التي تعلو أمواج البحر داخل شعار دولة الكويت الرسمي؟", answer: "سفينة البوم", exp: "يضم الشعار أمواج البحر تعلوها سفينة البوم الكويتية باللون الطبيعي، وفوقها خوذة يقف عليها صقر رافع الجناحين.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticleDetails.aspx?id=2288338&language=ar", year: "1963", status: "معتمد" },
+      { id: 15, type: "معلومات مباشرة", diff: "متوسط", pts: 400, text: "في أي تاريخ صدر دستور دولة الكويت؟", answer: "11 نوفمبر 1962", exp: "صدر الدستور عقب عمل المجلس التأسيسي الذي شُكّل بعد استقلال البلاد عام 1961.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticleDetails.aspx?language=ar&id=1435162", year: "1962", status: "معتمد" },
+      { id: 16, type: "صح أو خطأ", diff: "متوسط", pts: 400, text: "تُعد جزيرة فيلكا أكبر جزيرة في دولة الكويت من حيث المساحة.", options: ["صح", "خطأ"], correctIdx: 1, answer: "خطأ", exp: "فيلكا هي ثاني أكبر الجزر الكويتية بمساحة 48 كم²، بينما بوبيان هي الأكبر بنحو 683 كم².", source: "البوابة الإلكترونية الرسمية لدولة الكويت", url: "https://e.gov.kw/sites/kgoarabic/Pages/Visitors/AboutKuwait/KuwaitAtaGlaneTopography.aspx", year: "2026", status: "معتمد" },
+      { id: 17, type: "اختيار من متعدد", diff: "متوسط", pts: 400, text: "من هو رائد الحركة السينمائية الكويتية الذي أخرج وأنتج فيلم «بس يا بحر» عام 1972؟", options: ["سعد الفرج", "خالد الصديق", "عبد الرحمن الصالح", "علي المفيدي"], correctIdx: 1, answer: "خالد الصديق", exp: "تناول الفيلم حياة الغوص على اللؤلؤ في الكويت، ورُشّح لجائزة الأوسكار لأفضل فيلم أجنبي.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=3004163", year: "1972", status: "معتمد" },
+      { id: 18, type: "صور وشعارات", diff: "متوسط", pts: 400, isVisual: true, visualNote: "برج اتصالات في مدينة الكويت — يُخفى الجزء العلوي منه وخلفية المدينة.", text: "ما اسم هذا البرج الذي افتُتح في مارس 1996 ويصل ارتفاعه إلى 372 متراً؟", answer: "برج التحرير", exp: "افتتحه الأمير الراحل الشيخ جابر الأحمد الصباح في 10 مارس 1996 بتكلفة بلغت نحو 50 مليون دينار كويتي.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=3024540", year: "1996", status: "معتمد" },
+      { id: 19, type: "أرقام وتواريخ وإحصائيات", diff: "متوسط", pts: 400, text: "في أي تاريخ افتُتحت جامعة الكويت رسمياً في عهد الأمير الراحل الشيخ صباح السالم الصباح؟", answer: "27 نوفمبر 1966", exp: "أُنشئت بموجب القانون رقم 29 لسنة 1966 والتحق بها عند الافتتاح 418 طالباً وطالبة.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=2662193", year: "1966", status: "معتمد" },
+      { id: 20, type: "من أنا؟", diff: "متوسط", pts: 400, text: "أنا مجلة ثقافية شهرية صدرت من الكويت، نزل عددي الأول في 1 ديسمبر 1958، وكان أول رئيس تحرير لي الدكتور أحمد زكي. فمن أنا؟", answer: "مجلة العربي", exp: "مجلة ثقافية شهرية رائدة أصدرتها الكويت في 1 ديسمبر 1958 برئاسة تحرير الدكتور أحمد زكي.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticleDetails.aspx?id=2278004&language=ar", year: "1958", status: "معتمد" },
+      { id: 21, type: "صور وشعارات", diff: "متوسط", pts: 400, isVisual: true, visualNote: "صرح ثقافي كويتي ذو واجهة هندسية مضيئة — يُخفى جزء من الساحة والقباب المحيطة.", text: "ما اسم هذا الصرح الثقافي الذي افتُتح في 31 أكتوبر 2016 على مساحة كلية قدرها 214 ألف متر مربع؟", answer: "مركز الشيخ جابر الأحمد الثقافي (دار الأوبرا)", exp: "افتتحه الأمير الراحل الشيخ صباح الأحمد الصباح في 31 أكتوبر 2016 كأحد أبرز الصروح الثقافية في البلاد.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticleDetails.aspx?id=3007516&Language=en", year: "2016", status: "معتمد" },
+      { id: 22, type: "تعرف على الشخصيات والأماكن", diff: "متوسط", pts: 400, text: "أيّ محافظة كويتية تُعد آخر المحافظات الست من حيث التأسيس، وسُمّيت نسبةً إلى الحاكم السابع لدولة الكويت؟", answer: "محافظة مبارك الكبير", exp: "سُمّيت نسبة إلى الشيخ مبارك الصباح (مبارك الكبير) الحاكم السابع لدولة الكويت.", source: "البوابة الإلكترونية الرسمية لدولة الكويت", url: "https://e.gov.kw/sites/kgoarabic/Pages/Visitors/AboutKuwait/KuwaitAtaGlaneTopography.aspx", year: "2026", status: "معتمد" },
+
+      { id: 23, type: "ترتيب الأحداث", diff: "صعب", pts: 600, text: "رتّب الأحداث الوطنية التالية من الأقدم إلى الأحدث: (أ) افتتاح المسجد الكبير، (ب) أول جلسة لمجلس الأمة الكويتي، (ج) إذاعة النشيد الوطني لأول مرة، (د) صدور العدد الأول من مجلة العربي.", answer: "(د) 1958 ← (ب) 1963 ← (ج) 1978 ← (أ) 1986", exp: "مجلة العربي (1 ديسمبر 1958)، أول جلسة لمجلس الأمة (29 يناير 1963)، إذاعة النشيد الوطني (25 فبراير 1978)، افتتاح المسجد الكبير (1986).", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticleDetails.aspx?id=2980713", year: "1958–1986", status: "معتمد" },
+      { id: 24, type: "أرقام وتواريخ وإحصائيات", diff: "صعب", pts: 600, text: "ما الارتفاع الرسمي للبرج الرئيسي في «أبراج الكويت»؟", answer: "187 متراً", exp: "تتدرج ارتفاعات الأبراج الثلاثة: 113 م لبرج الإضاءة، 147 م لبرج تخزين المياه، و187 م للبرج الرئيسي.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ArticlePrintPage.aspx?id=2142240&language=ar", year: "1979", status: "معتمد" },
+      { id: 25, type: "معلومات مباشرة", diff: "صعب", pts: 600, text: "في اللهجة الشعبية الكويتية القديمة، ما الحِرفة التي كان يمتهنها «الرفّاي»؟", answer: "تصليح الزل (السجاد) أو البشوت ورتق الملابس المثقوبة", exp: "من المهن والحِرف الشعبية التراثية القديمة الموثّقة في اللهجة الكويتية.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=2722026", year: "2018", status: "معتمد" },
+      { id: 26, type: "استنتاجية", diff: "صعب", pts: 600, text: "جزيرة كويتية تقع في أقصى جنوب الحدود البحرية الكويتية، يُنسب اسمها إلى طير يتواجد فيها بكثرة، وتتميز بعمق البحر حولها مما يتيح للسفن الرسو على شواطئها مباشرة. ما اسمها؟", answer: "جزيرة أم المرادم", exp: "سُمّيت نسبة إلى طير المردم (وجمعه مرادم)، وتقع أقصى جنوب الحدود البحرية الكويتية مع السعودية.", source: "البوابة الإلكترونية الرسمية لدولة الكويت", url: "https://e.gov.kw/sites/kgoarabic/Pages/Visitors/AboutKuwait/KuwaitAtaGlaneTopography.aspx", year: "2026", status: "معتمد" },
+      { id: 27, type: "من أنا؟", diff: "صعب", pts: 600, text: "أنا جزيرة كويتية غير مأهولة، أُعد أصغر الجزر الكويتية الجنوبية وأكثرها توغلاً داخل البحر، وسُمّيت نسبةً إلى رواسب نفطية تخرج من سواحلي وصخوري. فمن أنا؟", answer: "جزيرة قاروه", exp: "سُمّيت نسبة إلى رواسب «القار» النفطية التي تخرج من سواحلها وصخورها وتجرفه الأمواج إلى سواحل الكويت.", source: "البوابة الإلكترونية الرسمية لدولة الكويت", url: "https://e.gov.kw/sites/kgoarabic/Pages/Visitors/AboutKuwait/KuwaitAtaGlaneTopography.aspx", year: "2026", status: "معتمد" },
+      { id: 28, type: "اختيار من متعدد", diff: "صعب", pts: 600, text: "في اللهجة الشعبية الكويتية القديمة، أيّ المفردات التالية تُطلق على الشخص الذي يسنّ السكاكين والأدوات الحادة؟", options: ["الحبّاج", "الجرّاخ", "الرفّاي", "الكديش"], correctIdx: 1, answer: "الجرّاخ", exp: "«الجراخ» يسنّ السكاكين والأدوات الحادة، و«الحباج» يجلّد المصاحف والكتب، و«الرفاي» يصلح السجاد والبشوت.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=2722026", year: "2018", status: "معتمد" },
+      { id: 29, type: "صور وشعارات", diff: "صعب", pts: 600, isVisual: true, visualNote: "بيت السدو التراثي على شارع الخليج العربي — تُخفى اللوحة التعريفية والمدخل الرئيسي.", text: "في أي عام بُني هذا المبنى التراثي (قبل تأسيس جمعية السدو الحرفية عام 1991)؟", answer: "1936", exp: "بُني بيت السدو عام 1936 على يد المرحوم يوسف المرزوق بالطراز الكويتي التقليدي، ثم تأسست جمعية السدو الحرفية عام 1991.", source: "جمعية السدو الحرفية الكويتية", url: "https://alsadu.org.kw/ar/sadu-house-history/", year: "1936", status: "معتمد" },
+      { id: 30, type: "استنتاجية", diff: "صعب", pts: 600, text: "مشروع وطني عملاق افتُتح في 1 مايو 2019 ليختصر الوقت بين مدينة الكويت والمنطقة الشمالية دعماً لرؤية 2035، ويمتد عبر جون الكويت بوصلتين: الرئيسية ووصلة الدوحة. ما اسمه؟", answer: "جسر الشيخ جابر الأحمد الصباح", exp: "يُعد رابع أطول جسر بحري في العالم، ويربط مدينة الكويت بالصبية (وصلة الصبية) إضافة إلى وصلة الدوحة.", source: "وكالة الأنباء الكويتية (كونا)", url: "https://www.kuna.net.kw/ar/News?newsId=2794188", year: "2019", status: "معتمد" }
+    ];
+
+    // ---------- Verified Top 10 Challenges ----------
+    const TOP10_LISTS = [
+      {
+        id: "largest-countries",
+        category: "جغرافيا",
+        title: "أكبر 10 دول في العالم من حيث المساحة الإجمالية",
+        criteria: "معيار الترتيب: المساحة الإجمالية (كم²) وفق الكتاب الإحصائي الديموغرافي للأمم المتحدة (2024).",
+        year: "2024",
+        source: "UN Demographic Yearbook 2024",
+        url: "https://www.populationpyramids.org/top-10-largest-countries",
+        notes: "في معيار المساحة الإجمالية للأمم المتحدة تحتل الولايات المتحدة المركز الثالث تليها الصين رابعاً (بينما تختلف المرتبة إذا استُثنيت المسطحات المائية الداخلية).",
+        hints: [
+          "التلميح الأول: تضم القائمة دولتين عربيتين/إسلاميتين في المركزين التاسع والعاشر.",
+          "التلميح الثاني: دولة من قارة أوقيانوسيا تحتل المركز السادس، وثلاث دول من أمريكا الجنوبية/الشمالية بين المراكز 2 و8."
+        ],
+        items: [
+          { rank: 1, name: "روسيا", value: "17,098,246 كم²", pts: 100, aliases: ["روسيا", "الاتحاد الروسي", "russia"] },
+          { rank: 2, name: "كندا", value: "9,984,670 كم²", pts: 200, aliases: ["كندا", "canada"] },
+          { rank: 3, name: "الولايات المتحدة", value: "9,833,517 كم²", pts: 300, aliases: ["الولايات المتحدة", "أمريكا", "امريكا", "الولايات المتحده", "usa", "united states"] },
+          { rank: 4, name: "الصين", value: "9,600,000 كم²", pts: 400, aliases: ["الصين", "china"] },
+          { rank: 5, name: "البرازيل", value: "8,510,417 كم²", pts: 500, aliases: ["البرازيل", "برازيل", "brazil"] },
+          { rank: 6, name: "أستراليا", value: "7,692,060 كم²", pts: 600, aliases: ["أستراليا", "استراليا", "australia"] },
+          { rank: 7, name: "الهند", value: "3,287,263 كم²", pts: 700, aliases: ["الهند", "india"] },
+          { rank: 8, name: "الأرجنتين", value: "2,780,400 كم²", pts: 800, aliases: ["الأرجنتين", "الارجنتين", "ارجنتين", "argentina"] },
+          { rank: 9, name: "كازاخستان", value: "2,724,910 كم²", pts: 900, aliases: ["كازاخستان", "kazakhstan"] },
+          { rank: 10, name: "الجزائر", value: "2,381,741 كم²", pts: 1000, aliases: ["الجزائر", "جزائر", "algeria"] }
+        ]
+      },
+      {
+        id: "ucl-wins",
+        category: "دوري أبطال أوروبا",
+        title: "أكثر 10 أندية تحقيقاً للفوز في تاريخ دوري أبطال أوروبا",
+        criteria: "معيار الترتيب: إجمالي المباريات التي فاز بها النادي في البطولة وفق الإحصاءات الرسمية لـ UEFA.",
+        year: "2026",
+        source: "UEFA.com Official All-time Stats",
+        url: "https://www.uefa.com/uefachampionsleague/history/rankings/teams/matches_won/",
+        notes: "ملاحظة تعادل موثّقة: يتعادل أرسنال وبورتو في المركز التاسع برصيد 129 فوزاً لكل منهما.",
+        hints: [
+          "التلميح الأول: الصدارة لنادٍ إسباني تجاوز حاجز 300 انتصار، وتضم القائمة 3 أندية إنجليزية و3 إيطالية.",
+          "التلميح الثاني: في المركزين التاسع والعاشر يتعادل نادٍ إنجليزي من لندن مع نادٍ برتغالي عند 129 فوزاً."
+        ],
+        items: [
+          { rank: 1, name: "ريال مدريد", value: "317 فوزاً", pts: 100, aliases: ["ريال مدريد", "الريال", "real madrid"] },
+          { rank: 2, name: "بايرن ميونخ", value: "257 فوزاً", pts: 200, aliases: ["بايرن ميونخ", "بايرن ميونيخ", "البايرن", "بايرن", "bayern", "bayern munich"] },
+          { rank: 3, name: "برشلونة", value: "224 فوزاً", pts: 300, aliases: ["برشلونة", "برشلونه", "بارسا", "barcelona"] },
+          { rank: 4, name: "مانشستر يونايتد", value: "163 فوزاً", pts: 400, aliases: ["مانشستر يونايتد", "اليونايتد", "مان يونايتد", "man utd", "manchester united"] },
+          { rank: 5, name: "ليفربول", value: "162 فوزاً", pts: 500, aliases: ["ليفربول", "liverpool"] },
+          { rank: 6, name: "يوفنتوس", value: "161 فوزاً", pts: 600, aliases: ["يوفنتوس", "يوفي", "juventus"] },
+          { rank: 7, name: "بنفيكا", value: "141 فوزاً", pts: 700, aliases: ["بنفيكا", "benfica"] },
+          { rank: 8, name: "إيه سي ميلان", value: "138 فوزاً", pts: 800, aliases: ["ميلان", "اي سي ميلان", "إيه سي ميلان", "ac milan", "milan"] },
+          { rank: 9, name: "أرسنال", value: "129 فوزاً (تعادل)", pts: 900, aliases: ["أرسنال", "ارسنال", "arsenal"] },
+          { rank: 10, name: "بورتو", value: "129 فوزاً (تعادل)", pts: 1000, aliases: ["بورتو", "porto"] }
+        ]
+      }
+    ];
+
+    // ---------- 25 Approved Categories (47 Packs) ----------
+    const CATEGORIES = [
+      { n: 1, name: "إسلامي", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 2, name: "الجهراء", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 3, name: "الكويت", mode: "أسئلة + لستة", packs: 2, ready: true, note: "باك الأسئلة (30) جاهز" },
+      { n: 4, name: "كرة قدم عالمية", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 5, name: "شعر (نبطي فقط)", mode: "أسئلة فقط", packs: 1, ready: false },
+      { n: 6, name: "تاريخ", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 7, name: "تاريخ إسلامي", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 8, name: "دوري أبطال أوروبا", mode: "أسئلة + لستة", packs: 2, ready: true, note: "تحدي أول 10 تجريبي" },
+      { n: 9, name: "تشكيلات", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 10, name: "كأس العالم", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 11, name: "الدوري الإسباني", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 12, name: "الدوري الإنجليزي", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 13, name: "مسلسلات تاريخية", mode: "أسئلة فقط", packs: 1, ready: false },
+      { n: 14, name: "الصحابة", mode: "أسئلة فقط", packs: 1, ready: false },
+      { n: 15, name: "جغرافيا", mode: "أسئلة + لستة", packs: 2, ready: true, note: "تحدي أول 10 تجريبي" },
+      { n: 16, name: "أعلام الدول", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 17, name: "معلومات عامة", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 18, name: "سياحة وسفر", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 19, name: "شعارات Logo", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 20, name: "حروب (تاريخي وحاضر)", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 21, name: "أحداث سياسية", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 22, name: "قصص الأنبياء", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 23, name: "قرآن", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 24, name: "أغراض جمعية", mode: "أسئلة + لستة", packs: 2, ready: false },
+      { n: 25, name: "تاريخ سياسي عربي", mode: "أسئلة + لستة", packs: 2, ready: false }
+    ];
+
+    // ---------- App State ----------
+    const state = {
+      view: "home",
+      sound: true,
+      activeTeam: 0,
+      teams: [
+        { score: 0, lifelines: { f5050: true, time: true, dbl: true, skip: true } },
+        { score: 0, lifelines: { f5050: true, time: true, dbl: true, skip: true } }
+      ],
+      qFilter: "all",
+      qIdx: 0,
+      qRevealed: false,
+      qDoubleActive: false,
+      qEliminated: [],
+      qSelectedOpt: null,
+      qTimerVal: 45,
+      qTimerInt: null,
+      t10Idx: 0,
+      t10Revealed: {}, // key: `${t10Idx}-${rank}` -> boolean
+      t10Hints: { 0: [false, false], 1: [false, false] },
+      t10TimerVal: 120,
+      t10TimerInt: null,
+      adminOpen: false
+    };
+
+    // ---------- Sound (Web Audio API) ----------
+    let audioCtx = null;
+    function beep(freq = 600, dur = 0.09, type = "sine", vol = 0.07) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.value = freq;
+        g.gain.value = vol;
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    function playCorrect() { beep(523, 0.09, "triangle", 0.09); setTimeout(() => beep(659, 0.09, "triangle", 0.09), 80); setTimeout(() => beep(784, 0.16, "triangle", 0.1), 160); }
+    function playWrong() { beep(220, 0.18, "sawtooth", 0.06); }
+
+    // ---------- Helpers ----------
+    function showToast(msg, tone = "info") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-sm font-bold shadow-xl border transition-all";
+      if (tone === "ok") el.classList.add("bg-emerald-600", "text-white", "border-emerald-300/40");
+      else if (tone === "warn") el.classList.add("bg-amber-500", "text-slate-950", "border-amber-200/50");
+      else if (tone === "err") el.classList.add("bg-rose-600", "text-white", "border-rose-300/40");
+      else el.classList.add("bg-slate-800", "text-white", "border-slate-500/40");
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+    }
+
+    function normalizeArabic(s) {
+      return (s || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/^ال/, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function getFilteredQuestions() {
+      if (state.qFilter === "all") return QUESTIONS;
+      return QUESTIONS.filter(q => q.diff === state.qFilter);
+    }
+
+    // ---------- View Switching ----------
+    function switchView(view) {
+      state.view = view;
+      ["home", "questions", "top10", "catalog"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+        const btn = document.getElementById("nav-" + v);
+        if (v === view) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-amber-400 text-slate-950";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-slate-800/80 text-slate-200 hover:bg-slate-700";
+        }
+      });
+      if (view === "questions") renderQuestion();
+      if (view === "top10") renderTop10();
+      if (view === "catalog") renderCatalog();
+      renderAdminPanel();
+    }
+
+    // ---------- Teams ----------
+    function renderTeams() {
+      [0, 1].forEach(i => {
+        document.getElementById("team-score-" + i).textContent = state.teams[i].score;
+        const left = Object.values(state.teams[i].lifelines).filter(Boolean).length;
+        document.getElementById("team-life-count-" + i).textContent = left;
+        const card = document.getElementById("team-card-" + i);
+        const badge = document.getElementById("team-turn-" + i);
+        if (state.activeTeam === i) {
+          card.classList.add("card-active-team");
+          badge.classList.remove("hidden");
+        } else {
+          card.classList.remove("card-active-team");
+          badge.classList.add("hidden");
+        }
+      });
+      const teamName = document.getElementById("team-name-" + state.activeTeam).value || (state.activeTeam === 0 ? "الفريق الأول" : "الفريق الثاني");
+      const lbl = document.getElementById("active-team-label");
+      if (lbl) lbl.textContent = teamName;
+      updateLifelineButtons();
+    }
+
+    function updateLifelineButtons() {
+      const l = state.teams[state.activeTeam].lifelines;
+      const list = getFilteredQuestions();
+      const q = list[state.qIdx];
+      document.getElementById("life-5050").disabled = !l.f5050 || !q || !q.options || q.options.length < 4 || state.qRevealed;
+      document.getElementById("life-time").disabled = !l.time || state.qRevealed;
+      document.getElementById("life-double").disabled = !l.dbl || state.qRevealed || state.qDoubleActive;
+      document.getElementById("life-skip").disabled = !l.skip || state.qRevealed;
+    }
+
+    // ---------- Questions Mode ----------
+    function stopQTimer() {
+      if (state.qTimerInt) { clearInterval(state.qTimerInt); state.qTimerInt = null; }
+      document.getElementById("q-timer-display").classList.remove("timer-pulse", "text-rose-400");
+    }
+    function resetQTimer() {
+      stopQTimer();
+      state.qTimerVal = Number(document.getElementById("q-timer-select").value) || 45;
+      document.getElementById("q-timer-display").textContent = state.qTimerVal;
+    }
+    function startQTimer() {
+      if (state.qTimerInt) { stopQTimer(); document.getElementById("q-timer-start").textContent = "تشغيل"; return; }
+      document.getElementById("q-timer-start").textContent = "إيقاف";
+      state.qTimerInt = setInterval(() => {
+        state.qTimerVal -= 1;
+        const d = document.getElementById("q-timer-display");
+        d.textContent = Math.max(0, state.qTimerVal);
+        if (state.qTimerVal <= 5 && state.qTimerVal > 0) {
+          d.classList.add("timer-pulse", "text-rose-400");
+          beep(880, 0.05, "square", 0.04);
+        }
+        if (state.qTimerVal <= 0) {
+          stopQTimer();
+          document.getElementById("q-timer-start").textContent = "تشغيل";
+          playWrong();
+          showToast("انتهى الوقت!", "err");
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (state.qIdx >= list.length) state.qIdx = 0;
+      if (state.qIdx < 0) state.qIdx = list.length - 1;
+      const q = list[state.qIdx];
+
+      document.getElementById("q-badge-num").textContent = `سؤال ${state.qIdx + 1} / ${list.length}`;
+      document.getElementById("q-badge-type").textContent = q.type;
+      document.getElementById("q-badge-diff").textContent = q.diff;
+      const diffEl = document.getElementById("q-badge-diff");
+      diffEl.className = "px-3 py-1 rounded-full text-xs font-bold border " + (
+        q.diff === "سهل" ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/30" :
+        q.diff === "متوسط" ? "bg-amber-500/15 text-amber-300 border-amber-400/30" :
+        "bg-rose-500/15 text-rose-300 border-rose-400/30"
+      );
+      const pts = state.qDoubleActive ? q.pts * 2 : q.pts;
+      document.getElementById("q-badge-points").textContent = state.qDoubleActive ? `${pts} نقطة (×2)` : `${pts} نقطة`;
+      document.getElementById("q-progress-bar").style.width = `${((state.qIdx + 1) / list.length) * 100}%`;
+      document.getElementById("q-text").textContent = q.text;
+
+      // Visual Box
+      const vbox = document.getElementById("q-visual-box");
+      if (q.isVisual) {
+        vbox.classList.remove("hidden");
+        document.getElementById("q-visual-desc").textContent = q.visualNote || "";
+      } else {
+        vbox.classList.add("hidden");
+      }
+
+      // Options
+      const obox = document.getElementById("q-options");
+      if (q.options && q.options.length) {
+        obox.classList.remove("hidden");
+        const labels = ["أ", "ب", "ج", "د"];
+        obox.innerHTML = q.options.map((opt, idx) => {
+          const elim = state.qEliminated.includes(idx);
+          const selected = state.qSelectedOpt === idx;
+          let cls = "p-3.5 rounded-xl border font-bold text-sm sm:text-base transition text-right flex items-center gap-3 ";
+          if (state.qRevealed) {
+            if (idx === q.correctIdx) cls += "bg-emerald-600/30 border-emerald-400 text-white";
+            else if (selected) cls += "bg-rose-600/30 border-rose-400 text-rose-100";
+            else cls += "bg-slate-900/50 border-slate-700/60 text-slate-400";
+          } else if (elim) {
+            cls += "bg-slate-900/20 border-slate-800 text-slate-600 line-through opacity-40 cursor-not-allowed";
+          } else {
+            cls += "bg-slate-900/80 border-slate-600/60 text-slate-100 hover:border-amber-400 hover:bg-slate-800 cursor-pointer";
+          }
+          return `<button type="button" data-opt-idx="${idx}" ${elim || state.qRevealed ? "disabled" : ""} class="${cls}">
+            <span class="w-7 h-7 rounded-lg bg-slate-800 text-amber-300 text-xs font-black flex items-center justify-center shrink-0">${labels[idx] || idx + 1}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join("");
+        obox.querySelectorAll("button[data-opt-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-opt-idx"));
+            state.qSelectedOpt = idx;
+            revealQuestionAnswer();
+            if (idx === q.correctIdx) { playCorrect(); showToast("إجابة صحيحة!", "ok"); }
+            else { playWrong(); showToast("إجابة غير صحيحة", "err"); }
+          });
+        });
+      } else {
+        obox.classList.add("hidden");
+        obox.innerHTML = "";
+      }
+
+      // Answer box
+      const abox = document.getElementById("q-answer-box");
+      if (state.qRevealed) {
+        abox.classList.remove("hidden");
+        document.getElementById("q-answer-text").textContent = q.answer;
+        document.getElementById("q-answer-exp").textContent = q.exp;
+      } else {
+        abox.classList.add("hidden");
+      }
+
+      updateLifelineButtons();
+      renderAdminPanel();
+    }
+
+    function revealQuestionAnswer() {
+      stopQTimer();
+      document.getElementById("q-timer-start").textContent = "تشغيل";
+      state.qRevealed = true;
+      renderQuestion();
+    }
+
+    function goQuestion(delta) {
+      const list = getFilteredQuestions();
+      state.qIdx = (state.qIdx + delta + list.length) % list.length;
+      state.qRevealed = false;
+      state.qDoubleActive = false;
+      state.qEliminated = [];
+      state.qSelectedOpt = null;
+      resetQTimer();
+      document.getElementById("q-timer-start").textContent = "تشغيل";
+      renderQuestion();
+    }
+
+    // ---------- Top 10 Mode ----------
+    function stopT10Timer() {
+      if (state.t10TimerInt) { clearInterval(state.t10TimerInt); state.t10TimerInt = null; }
+      document.getElementById("t10-timer-display").classList.remove("timer-pulse", "text-rose-400");
+    }
+    function resetT10Timer() {
+      stopT10Timer();
+      state.t10TimerVal = 120;
+      document.getElementById("t10-timer-display").textContent = 120;
+      document.getElementById("t10-timer-start").textContent = "تشغيل";
+    }
+    function startT10Timer() {
+      if (state.t10TimerInt) { stopT10Timer(); document.getElementById("t10-timer-start").textContent = "تشغيل"; return; }
+      document.getElementById("t10-timer-start").textContent = "إيقاف";
+      state.t10TimerInt = setInterval(() => {
+        state.t10TimerVal -= 1;
+        const d = document.getElementById("t10-timer-display");
+        d.textContent = Math.max(0, state.t10TimerVal);
+        if (state.t10TimerVal <= 10 && state.t10TimerVal > 0) d.classList.add("timer-pulse", "text-rose-400");
+        if (state.t10TimerVal <= 0) {
+          stopT10Timer();
+          document.getElementById("t10-timer-start").textContent = "تشغيل";
+          playWrong();
+          showToast("انتهى وقت التحدّي!", "err");
+        }
+      }, 1000);
+    }
+
+    function renderTop10() {
+      const challenge = TOP10_LISTS[state.t10Idx];
+      document.querySelectorAll(".t10-switch-btn").forEach((b, i) => {
+        b.className = "t10-switch-btn px-3 py-1.5 rounded-lg text-xs font-bold " +
+          (i === state.t10Idx ? "bg-emerald-500 text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700");
+      });
+      document.getElementById("t10-cat-badge").textContent = `${challenge.category} • أول 10`;
+      document.getElementById("t10-year-badge").textContent = `السنة المرجعية: ${challenge.year}`;
+      document.getElementById("t10-question").textContent = challenge.title;
+      document.getElementById("t10-criteria").textContent = challenge.criteria;
+
+      // Hints
+      const hState = state.t10Hints[state.t10Idx];
+      const hArea = document.getElementById("t10-hints-area");
+      hArea.innerHTML = "";
+      [0, 1].forEach(i => {
+        if (hState[i]) {
+          hArea.innerHTML += `<div class="rounded-xl bg-amber-950/50 border border-amber-400/30 px-4 py-2 text-xs sm:text-sm text-amber-200 slot-revealed">${challenge.hints[i]}</div>`;
+        }
+      });
+
+      // 10 Slots
+      const board = document.getElementById("t10-board");
+      board.innerHTML = challenge.items.map(item => {
+        const key = `${state.t10Idx}-${item.rank}`;
+        const rev = !!state.t10Revealed[key];
+        if (rev) {
+          return `<div class="rounded-2xl bg-emerald-950/70 border border-emerald-400/50 px-4 py-3 flex items-center justify-between gap-3 slot-revealed">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-lg emerald-grad text-slate-950 font-black flex items-center justify-center text-sm shrink-0">${item.rank}</span>
+              <div>
+                <div class="font-extrabold text-white text-sm sm:text-base">${item.name}</div>
+                <div class="text-[11px] text-emerald-300 font-semibold">${item.value}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-200 font-black text-xs shrink-0">${item.pts} ن</span>
+          </div>`;
+        }
+        return `<button type="button" data-t10-rank="${item.rank}" class="rounded-2xl bg-slate-900/80 border border-slate-700/70 hover:border-emerald-400/50 px-4 py-3 flex items-center justify-between gap-3 transition text-right">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-amber-300 font-black flex items-center justify-center text-sm shrink-0">${item.rank}</span>
+            <span class="text-slate-500 font-bold text-sm">إجابة مخفية (اضغط للكشف واحتساب النقاط)</span>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300 font-black text-xs shrink-0">${item.pts} ن</span>
+        </button>`;
+      }).join("");
+
+      board.querySelectorAll("button[data-t10-rank]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rank = Number(btn.getAttribute("data-t10-rank"));
+          const item = challenge.items.find(x => x.rank === rank);
+          if (!item) return;
+          state.t10Revealed[`${state.t10Idx}-${rank}`] = true;
+          state.teams[state.activeTeam].score += item.pts;
+          playCorrect();
+          showToast(`تم كشف المركز ${rank}: +${item.pts} نقطة!`, "ok");
+          renderTeams();
+          renderTop10();
+        });
+      });
+
+      renderAdminPanel();
+    }
+
+    // ---------- Catalog View ----------
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      grid.innerHTML = CATEGORIES.map(c => `
+        <div class="glass rounded-2xl p-4 flex items-center justify-between gap-3 ${c.ready ? 'border-emerald-400/40' : ''}">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-800 text-amber-300 font-black text-xs flex items-center justify-center shrink-0">${c.n}</span>
+            <div>
+              <div class="font-extrabold text-white text-sm">${c.name}</div>
+              <div class="text-[11px] text-slate-400">${c.mode} • ${c.packs} باك</div>
+            </div>
+          </div>
+          ${c.ready
+            ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold shrink-0">${c.note}</span>`
+            : `<span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold shrink-0">قيد الإعداد</span>`
+          }
+        </div>
+      `).join("");
+    }
+
+    // ---------- Supervisor / Admin Panel ----------
+    function renderAdminPanel() {
+      const body = document.getElementById("admin-body");
+      if (state.view === "questions") {
+        const list = getFilteredQuestions();
+        const q = list[state.qIdx];
+        body.innerHTML = `
+          <div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-300">سجل السؤال #${q.id}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">${q.status}</span>
+            </div>
+            <div><span class="text-slate-400 text-xs block">الإجابة الصحيحة:</span><strong class="text-white text-base">${q.answer}</strong></div>
+            <div><span class="text-slate-400 text-xs block">الشرح المختصر:</span><p class="text-slate-200 text-xs leading-relaxed">${q.exp}</p></div>
+            <div class="pt-2 border-t border-slate-800 space-y-1 text-xs">
+              <div><span class="text-slate-400">المصدر:</span> <span class="text-white font-bold">${q.source}</span></div>
+              <div><span class="text-slate-400">السنة المرجعية:</span> <span class="text-amber-300 font-bold">${q.year}</span></div>
+              <div><a href="${q.url}" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline break-all">فتح رابط المصدر الرسمي ↗</a></div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">يُفصل هذا القسم عن الشاشة الرئيسية حتى لا يرى اللاعبون الإجابات أو المصادر أثناء المسابقة.</p>
+        `;
+      } else if (state.view === "top10") {
+        const ch = TOP10_LISTS[state.t10Idx];
+        body.innerHTML = `
+          <div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-300">قائمة المشرف (أول 10)</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">معتمد</span>
+            </div>
+            <div class="font-extrabold text-white text-sm">${ch.title}</div>
+            <div class="space-y-1.5 text-xs">
+              ${ch.items.map(it => `<div class="flex items-center justify-between bg-slate-800/70 rounded-lg px-2.5 py-1.5">
+                <span class="text-white font-bold">${it.rank}. ${it.name}</span>
+                <span class="text-emerald-300">${it.value} (${it.pts})</span>
+              </div>`).join("")}
+            </div>
+            <div class="text-xs text-slate-300 leading-relaxed border-t border-slate-800 pt-2">
+              <strong class="text-amber-300">ملاحظة:</strong> ${ch.notes}
+            </div>
+            <div class="text-xs space-y-1">
+              <div><span class="text-slate-400">المصدر:</span> <span class="text-white font-bold">${ch.source}</span></div>
+              <div><a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline break-all">فتح رابط المصدر الرسمي ↗</a></div>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="rounded-2xl bg-slate-900/90 border border-slate-700 p-4 space-y-2 text-xs text-slate-300 leading-relaxed">
+            <div class="text-sm font-extrabold text-white">حالة التحقق الحالية</div>
+            <p>• باك أسئلة الكويت: <strong class="text-emerald-300">30 سؤالاً معتمداً</strong> بروابط رسمية.</p>
+            <p>• تحديات أول 10 التجريبية: <strong class="text-emerald-300">قائمتان معتمدتان</strong> (UN & UEFA).</p>
+            <p>انتقل إلى إحدى اللعبتين لعرض سجل الإجابات والمصادر الكامل هنا.</p>
+          </div>
+        `;
+      }
+    }
+
+    // ---------- Event Listeners ----------
+    document.getElementById("nav-home").addEventListener("click", () => switchView("home"));
+    document.getElementById("nav-questions").addEventListener("click", () => switchView("questions"));
+    document.getElementById("nav-top10").addEventListener("click", () => switchView("top10"));
+    document.getElementById("nav-catalog").addEventListener("click", () => switchView("catalog"));
+    document.getElementById("home-start-questions").addEventListener("click", () => switchView("questions"));
+    document.getElementById("home-start-top10").addEventListener("click", () => switchView("top10"));
+    document.getElementById("home-open-catalog").addEventListener("click", () => switchView("catalog"));
+    document.getElementById("catalog-go-kuwait").addEventListener("click", () => switchView("questions"));
+
+    // Sound
+    document.getElementById("btn-sound").addEventListener("click", (e) => {
+      state.sound = !state.sound;
+      e.currentTarget.textContent = state.sound ? "🔊 صوت" : "🔇 صامت";
+      if (state.sound) beep(660, 0.06);
+    });
+
+    // Admin Drawer
+    const panel = document.getElementById("admin-panel");
+    document.getElementById("btn-admin-toggle").addEventListener("click", () => {
+      state.adminOpen = !state.adminOpen;
+      panel.style.transform = state.adminOpen ? "translateX(0)" : "translateX(-100%)";
+      renderAdminPanel();
+    });
+    document.getElementById("btn-admin-close").addEventListener("click", () => {
+      state.adminOpen = false;
+      panel.style.transform = "translateX(-100%)";
+    });
+
+    // Teams turn + manual score
+    [0, 1].forEach(i => {
+      document.getElementById("team-card-" + i).addEventListener("click", (e) => {
+        if (e.target.tagName === "INPUT" || e.target.tagName === "BUTTON") return;
+        state.activeTeam = i;
+        renderTeams();
+      });
+    });
+    document.querySelectorAll("button[data-score-team]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = Number(btn.getAttribute("data-score-team"));
+        const d = Number(btn.getAttribute("data-score-delta"));
+        state.teams[t].score = Math.max(0, state.teams[t].score + d);
+        renderTeams();
+      });
+    });
+    ["team-name-0", "team-name-1"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderTeams);
+    });
+
+    // Question controls
+    document.querySelectorAll(".q-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.qFilter = btn.getAttribute("data-q-filter");
+        state.qIdx = 0;
+        state.qRevealed = false;
+        state.qDoubleActive = false;
+        state.qEliminated = [];
+        state.qSelectedOpt = null;
+        document.querySelectorAll(".q-filter-btn").forEach(b => {
+          b.className = "q-filter-btn px-3 py-1 rounded-lg text-xs font-bold " +
+            (b === btn ? "bg-amber-400 text-slate-950" : "bg-slate-800 text-slate-200 hover:bg-slate-700");
+        });
+        resetQTimer();
+        renderQuestion();
+      });
+    });
+    document.getElementById("q-timer-select").addEventListener("change", resetQTimer);
+    document.getElementById("q-timer-start").addEventListener("click", startQTimer);
+    document.getElementById("q-timer-reset").addEventListener("click", () => { resetQTimer(); document.getElementById("q-timer-start").textContent = "تشغيل"; });
+    document.getElementById("q-btn-prev").addEventListener("click", () => goQuestion(-1));
+    document.getElementById("q-btn-next").addEventListener("click", () => goQuestion(1));
+    document.getElementById("q-btn-reveal").addEventListener("click", revealQuestionAnswer);
+
+    // Award points
+    document.querySelectorAll("button[data-award-team]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const t = Number(btn.getAttribute("data-award-team"));
+        const q = getFilteredQuestions()[state.qIdx];
+        const pts = state.qDoubleActive ? q.pts * 2 : q.pts;
+        state.teams[t].score += pts;
+        state.activeTeam = t === 0 ? 1 : 0;
+        playCorrect();
+        showToast(`+${pts} نقطة!`, "ok");
+        renderTeams();
+        goQuestion(1);
+      });
+    });
+    document.getElementById("q-award-none").addEventListener("click", () => {
+      state.activeTeam = state.activeTeam === 0 ? 1 : 0;
+      renderTeams();
+      goQuestion(1);
+    });
+
+    // Lifelines
+    document.getElementById("life-5050").addEventListener("click", () => {
+      const q = getFilteredQuestions()[state.qIdx];
+      if (!q || !q.options || q.options.length < 4) return;
+      state.teams[state.activeTeam].lifelines.f5050 = false;
+      const wrong = q.options.map((_, i) => i).filter(i => i !== q.correctIdx);
+      state.qEliminated = wrong.slice(0, 2);
+      beep(520, 0.08);
+      showToast("تم حذف إجابتين!", "warn");
+      renderTeams();
+      renderQuestion();
+    });
+    document.getElementById("life-time").addEventListener("click", () => {
+      state.teams[state.activeTeam].lifelines.time = false;
+      state.qTimerVal += 15;
+      document.getElementById("q-timer-display").textContent = state.qTimerVal;
+      beep(700, 0.08);
+      showToast("تمت إضافة 15 ثانية!", "ok");
+      renderTeams();
+    });
+    document.getElementById("life-double").addEventListener("click", () => {
+      state.teams[state.activeTeam].lifelines.dbl = false;
+      state.qDoubleActive = true;
+      beep(740, 0.1);
+      showToast("تم تفعيل دبل النقاط ×2!", "warn");
+      renderTeams();
+      renderQuestion();
+    });
+    document.getElementById("life-skip").addEventListener("click", () => {
+      state.teams[state.activeTeam].lifelines.skip = false;
+      showToast("تم تخطي السؤال", "info");
+      renderTeams();
+      goQuestion(1);
+    });
+
+    // Top 10 controls
+    document.querySelectorAll(".t10-switch-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.t10Idx = Number(btn.getAttribute("data-t10-idx"));
+        resetT10Timer();
+        renderTop10();
+      });
+    });
+    document.getElementById("t10-timer-start").addEventListener("click", startT10Timer);
+    document.getElementById("t10-timer-reset").addEventListener("click", resetT10Timer);
+    document.getElementById("t10-hint-1-btn").addEventListener("click", () => {
+      state.t10Hints[state.t10Idx][0] = true;
+      beep(620, 0.08);
+      renderTop10();
+    });
+    document.getElementById("t10-hint-2-btn").addEventListener("click", () => {
+      state.t10Hints[state.t10Idx][1] = true;
+      beep(620, 0.08);
+      renderTop10();
+    });
+    document.getElementById("t10-switch-turn").addEventListener("click", () => {
+      state.activeTeam = state.activeTeam === 0 ? 1 : 0;
+      renderTeams();
+      showToast("تم تبديل الدور", "info");
+    });
+    document.getElementById("t10-reveal-all").addEventListener("click", () => {
+      const ch = TOP10_LISTS[state.t10Idx];
+      ch.items.forEach(it => { state.t10Revealed[`${state.t10Idx}-${it.rank}`] = true; });
+      stopT10Timer();
+      renderTop10();
+    });
+    document.getElementById("t10-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("t10-guess-input");
+      const guess = normalizeArabic(input.value);
+      if (!guess) return;
+      const ch = TOP10_LISTS[state.t10Idx];
+      const match = ch.items.find(it => it.aliases.some(a => normalizeArabic(a) === guess));
+      if (!match) {
+        playWrong();
+        showToast("غير موجودة في القائمة — حاول مجدداً!", "err");
+        return;
+      }
+      const key = `${state.t10Idx}-${match.rank}`;
+      if (state.t10Revealed[key]) {
+        showToast("تم كشف هذه الإجابة مسبقاً!", "warn");
+        input.value = "";
+        return;
+      }
+      state.t10Revealed[key] = true;
+      state.teams[state.activeTeam].score += match.pts;
+      input.value = "";
+      playCorrect();
+      showToast(`صح! المركز ${match.rank}: ${match.name} (+${match.pts} نقطة)`, "ok");
+      renderTeams();
+      renderTop10();
+    });
+
+    // Init
+    renderTeams();
+    renderAdminPanel();
+  </script>
+</body>
+</html>
