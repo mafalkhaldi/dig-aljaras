@@ -1,0 +1,520 @@
+[
+  {
+    "image": "photos/Mount_Sinai",
+    "title": "Mount Sinai",
+    "url": "https://commons.wikimedia.org/wiki/File:Mount_Sinai_from_the_southwest.jpg",
+    "author": "Gerd Eichmann",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Quran",
+    "title": "Quran",
+    "url": "https://commons.wikimedia.org/wiki/File:Birmingham_Quran_manuscript_full.jpg",
+    "author": "Anonymous Unknown author",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Medina",
+    "title": "Medina",
+    "url": "https://commons.wikimedia.org/wiki/File:Al-Masjid_An-Nabawi_(Bird's_Eye_View).jpg",
+    "author": "Konevi",
+    "license": "CC0"
+  },
+  {
+    "image": "photos/Camel",
+    "title": "Camel",
+    "url": "https://commons.wikimedia.org/wiki/File:07._Camel_Profile,_near_Silverton,_NSW,_07.07.2007.jpg",
+    "author": "Jjron",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Cardamom",
+    "title": "Cardamom",
+    "url": "https://commons.wikimedia.org/wiki/File:02017_0119_Kardamom,_Winter_in_den_Beskiden.jpg",
+    "author": "Silar",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Cashew",
+    "title": "Cashew",
+    "url": "https://commons.wikimedia.org/wiki/File:Cashew_apples.jpg",
+    "author": "Abhishek Jacob",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "image": "photos/Turmeric",
+    "title": "Turmeric",
+    "url": "https://commons.wikimedia.org/wiki/File:Turmeric_inflorescence.jpg",
+    "author": "SKsiddhartthan",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Bulgur",
+    "title": "Bulgur",
+    "url": "https://commons.wikimedia.org/wiki/File:Bulgur.jpg",
+    "author": "Myself",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Saffron",
+    "title": "Saffron",
+    "url": "https://commons.wikimedia.org/wiki/File:Saffron_-_premium_spice.jpg",
+    "author": "Shaharbano",
+    "license": "CC BY 4.0"
+  },
+  {
+    "image": "photos/Faisal_of_Saudi_Arabia",
+    "title": "Faisal of Saudi Arabia",
+    "url": "https://commons.wikimedia.org/wiki/File:King_Faisal_bin_Abdulaziz_(cropped)(b).jpg",
+    "author": "Louis Fabian Bachrach Jr.",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Star_anise",
+    "title": "Star anise",
+    "url": "https://commons.wikimedia.org/wiki/File:Illicium_verum_1zz.jpg",
+    "author": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/John_F._Kennedy",
+    "title": "John F. Kennedy",
+    "url": "https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg",
+    "author": "Cecil W. Stoughton (1920–2008) Alternative names Cecil William Stoughton Description American photographer Photographer ",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Mikhail_Gorbachev",
+    "title": "Mikhail Gorbachev",
+    "url": "https://commons.wikimedia.org/wiki/File:RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev_(crop).jpg",
+    "author": "RIAN_archive_850809_General_Secretary_of_the_CPSU_CC_M._Gorbachev.jpg : Vladimir Vyatkin / Владимир Вяткин derivative wo",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "image": "photos/Anwar_Sadat",
+    "title": "Anwar Sadat",
+    "url": "https://commons.wikimedia.org/wiki/File:Anwar_Sadat_cropped_(cropped)(2).jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Nelson_Mandela",
+    "title": "Nelson Mandela",
+    "url": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+    "author": "Kingkongphoto & www.celebrity-photos.com from Laurel",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "image": "photos/Mahatma_Gandhi",
+    "title": "Mahatma Gandhi",
+    "url": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi,_studio,_1931.jpg",
+    "author": "Elliott & Fry ( fl. 1880) Alternative names Joseph John Elliott and Clarence Edmund Fry Description British photographer",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Gamal_Abdel_Nasser",
+    "title": "Gamal Abdel Nasser",
+    "url": "https://commons.wikimedia.org/wiki/File:Stevan_Kragujevic,_Gamal_Abdel_Naser_u_Beogradu,_1962_(cropped).jpg",
+    "author": "Stevan Kragujević (1922–2002) Description Serbian photographer Date of birth/death 4 February 1922 17 April 2002 Locatio",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "image": "photos/Berlin_Wall",
+    "title": "Berlin Wall",
+    "url": "https://commons.wikimedia.org/wiki/File:Berlinermauer.jpg",
+    "author": "Noir",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Battle_of_Stalingrad",
+    "title": "Battle of Stalingrad",
+    "url": "https://commons.wikimedia.org/wiki/File:Расчет_советской_76,2-мм_пушки_ЗиС-3_ведет_огонь_в_Сталинграде._Ноябрь_1942_г.jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Normandy_landings",
+    "title": "Normandy landings",
+    "url": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+    "author": "Chief Photographer's Mate (CPHoM) Robert F. Sargent",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Napoleon",
+    "title": "Napoleon",
+    "url": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+    "author": "Jacques-Louis David (1748–1825) Description French painter, politician and architectural drafter Date of birth/death 30 ",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Battle_of_Waterloo",
+    "title": "Battle of Waterloo",
+    "url": "https://commons.wikimedia.org/wiki/File:Battle_of_Waterloo_1815.PNG",
+    "author": "William Sadler (1782–1839) Alternative names William, II Sadler; William II Sadler; William (II) Sadler; Sadler; William",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Winston_Churchill",
+    "title": "Winston Churchill",
+    "url": "https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg",
+    "author": "",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Alex_Ferguson",
+    "title": "Alex Ferguson",
+    "url": "https://commons.wikimedia.org/wiki/File:Alex_Ferguson.jpg",
+    "author": "Austin Osuide",
+    "license": "CC BY 2.0"
+  },
+  {
+    "image": "photos/Diego_Maradona",
+    "title": "Diego Maradona",
+    "url": "https://commons.wikimedia.org/wiki/File:Argentina_celebrando_copa_(cropped).jpg",
+    "author": "Unknown author Unknown author",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Yasser_Arafat",
+    "title": "Yasser Arafat",
+    "url": "https://commons.wikimedia.org/wiki/File:Leader_of_the_PLO,_Yasser_Arafat,_1996_Dan_Hadani_Archive.jpg",
+    "author": "Gideon Markowiz (1961–) Description Israeli photographer and photojournalist Date of birth 1961 Location of birth France",
+    "license": "CC BY 4.0"
+  },
+  {
+    "image": "photos/Arsene_Wenger",
+    "title": "Arsène Wenger",
+    "url": "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Arsène_Wenger_-_240422_192850_(cropped).jpg",
+    "author": "Barcex",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Johan_Cruyff",
+    "title": "Johan Cruyff",
+    "url": "https://commons.wikimedia.org/wiki/File:Johan_Cruijff_(1974).jpg",
+    "author": "Rob Mieremet / Anefo",
+    "license": "CC0"
+  },
+  {
+    "image": "photos/Iker_Casillas",
+    "title": "Iker Casillas",
+    "url": "https://commons.wikimedia.org/wiki/File:Iker-Casillas-SportsTrade-2021-cropped.jpg",
+    "author": "Web Summit",
+    "license": "CC BY 2.0"
+  },
+  {
+    "image": "photos/Zinedine_Zidane",
+    "title": "Zinedine Zidane",
+    "url": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg",
+    "author": "Hadi Abyar",
+    "license": "CC BY 4.0"
+  },
+  {
+    "image": "photos/Cristiano_Ronaldo",
+    "title": "Cristiano Ronaldo",
+    "url": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Mestalla_Stadium",
+    "title": "Mestalla Stadium",
+    "url": "https://commons.wikimedia.org/wiki/File:Mestalla_Stadium_Valencia_vs_Villarreal_2026.7.jpg",
+    "author": "Byxelized",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Santiago_Bernabeu_Stadium",
+    "title": "Santiago Bernabéu Stadium",
+    "url": "https://commons.wikimedia.org/wiki/File:Estadio_Santiago_Bernabéu_-_Real_Madrid-Real_Sociedad.jpg",
+    "author": "Badefa",
+    "license": "CC0"
+  },
+  {
+    "image": "photos/Anfield",
+    "title": "Anfield",
+    "url": "https://commons.wikimedia.org/wiki/File:Liverpool_anfield_road_stadium.jpg",
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de"
+  },
+  {
+    "image": "photos/Lusail_Stadium",
+    "title": "Lusail Stadium",
+    "url": "https://en.wikipedia.org/wiki/File:17_11_2021_-_Visita_ao_Estádio_Lusail_(51688270420).jpg",
+    "author": "Palácio do Planalto from Brasilia, Brasil",
+    "license": "CC-BY-2.0"
+  },
+  {
+    "image": "photos/Old_Trafford",
+    "title": "Old Trafford",
+    "url": "https://commons.wikimedia.org/wiki/File:2023_07_31_arne_mueseler_00060-Verbessert-RR_(53106651455).jpg",
+    "author": "Arne Müseler from Salzburg, AT",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "image": "photos/Estadio_Azteca",
+    "title": "Estadio Azteca",
+    "url": "https://commons.wikimedia.org/wiki/File:Vista_aérea_del_Estadio_Azteca_-_2026_-_02.jpg",
+    "author": "ProtoplasmaKid",
+    "license": "CC BY 4.0"
+  },
+  {
+    "image": "photos/Camp_Nou",
+    "title": "Camp Nou",
+    "url": "https://commons.wikimedia.org/wiki/File:Camp_Nou_aerial.jpg",
+    "author": "Oh-Barcelona.com from Barcelona, Spain",
+    "license": "CC BY 2.0"
+  },
+  {
+    "image": "photos/Lionel_Messi",
+    "title": "Lionel Messi",
+    "url": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+    "author": "Bryan Berlin",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Microscope",
+    "title": "Microscope",
+    "url": "https://commons.wikimedia.org/wiki/File:Ukrainian_microscope_(cropped).jpg",
+    "author": "Ann 2000",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Mount_Fuji",
+    "title": "Mount Fuji",
+    "url": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_Ōwakudani_20211202.jpg",
+    "author": "Suicasmo",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Mount_Everest",
+    "title": "Mount Everest",
+    "url": "https://commons.wikimedia.org/wiki/File:Mt._Everest_from_Gokyo_Ri_November_5,_2012.jpg",
+    "author": "Rdevany",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Wembley_Stadium",
+    "title": "Wembley Stadium",
+    "url": "https://commons.wikimedia.org/wiki/File:London_Wembley.jpg",
+    "author": "Arne Müseler",
+    "license": "CC BY-SA 3.0 de"
+  },
+  {
+    "image": "photos/Axolotl",
+    "title": "Axolotl",
+    "url": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
+    "author": "LoKiLeCh",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Saturn",
+    "title": "Saturn",
+    "url": "https://commons.wikimedia.org/wiki/File:Saturn_global_view_from_Cassini,_rings_open_Better_Colour.png",
+    "author": "NASA / JPL-Caltech / SSI / color composite by Gordan Ugarkovic",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Victoria_Falls",
+    "title": "Victoria Falls",
+    "url": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg",
+    "author": "Diego Delso (1974–) Alternative names Poco a poco Description Spanish free-license photographer and Wikimedian Date of b",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Nile",
+    "title": "Nile",
+    "url": "https://commons.wikimedia.org/wiki/File:Beautiful_nature_along_Nile_River_01.jpg",
+    "author": "Fiktube",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Statue_of_Liberty",
+    "title": "Statue of Liberty",
+    "url": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg",
+    "author": "AskALotl",
+    "license": "CC0"
+  },
+  {
+    "image": "photos/Hubble_Space_Telescope",
+    "title": "Hubble Space Telescope",
+    "url": "https://commons.wikimedia.org/wiki/File:Hubble_2009_close-up_2.jpg",
+    "author": "NASA",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Burj_Khalifa",
+    "title": "Burj Khalifa",
+    "url": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+    "author": "imran shahabuddin",
+    "license": "CC BY 2.0"
+  },
+  {
+    "image": "photos/Grand_Canyon",
+    "title": "Grand Canyon",
+    "url": "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg",
+    "author": "Lennart Sikkema",
+    "license": "CC BY 3.0"
+  },
+  {
+    "image": "photos/Lake_Baikal",
+    "title": "Lake Baikal",
+    "url": "https://commons.wikimedia.org/wiki/File:Baikal.A2001296.0420.250m-NASA.jpg",
+    "author": "Jacques Descloitres, MODIS Land Rapid Response Team, NASA/GSFC",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Platypus",
+    "title": "Platypus",
+    "url": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
+    "author": "Charles J. Sharp Alternative names Charles James Sharp Description British wildlife photographer Work period from 2003 d",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Umayyad_Mosque",
+    "title": "Umayyad Mosque",
+    "url": "https://commons.wikimedia.org/wiki/File:Umayyad_Mosque,_Damascus.jpg",
+    "author": "Bernard Gagnon",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Machu_Picchu",
+    "title": "Machu Picchu",
+    "url": "https://commons.wikimedia.org/wiki/File:Machu_Picchu,_2023_(012).jpg",
+    "author": "Draceane",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Colosseum",
+    "title": "Colosseum",
+    "url": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+    "author": "FeaturedPics",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Sydney_Opera_House",
+    "title": "Sydney Opera House",
+    "url": "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg",
+    "author": "Mfield , Matthew Field, http://www.photography.mattfield.com",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Alhambra",
+    "title": "Alhambra",
+    "url": "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicolás_-_02.jpg",
+    "author": "Benjamin Smith (photograph) & Diego Delso (1974–) Alternative names Poco a poco Description Spanish free-license photogr",
+    "license": "GFDL"
+  },
+  {
+    "image": "photos/Hagia_Sophia",
+    "title": "Hagia Sophia",
+    "url": "https://commons.wikimedia.org/wiki/File:Hagia_Sophia_(228968325).jpeg",
+    "author": "Adli Wahid",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "image": "photos/Taj_Mahal",
+    "title": "Taj Mahal",
+    "url": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_(Edited).jpeg",
+    "author": "Yann ; edited by Jim Carter",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Great_Sphinx_of_Giza",
+    "title": "Great Sphinx of Giza",
+    "url": "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg",
+    "author": "Hesham Ebaid",
+    "license": "CC0"
+  },
+  {
+    "image": "photos/Leaning_Tower_of_Pisa",
+    "title": "Leaning Tower of Pisa",
+    "url": "https://commons.wikimedia.org/wiki/File:Italy_-_Pisa_-_Leaning_Tower.jpg",
+    "author": "© Arne Müseler Arne Müseler Location of birth Unna ( Germany ) Work period from 1997 date QS:P,+1997-00-00T00:00:00Z/7,P",
+    "license": "CC BY-SA 3.0 de"
+  },
+  {
+    "image": "photos/Petra",
+    "title": "Petra",
+    "url": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG",
+    "author": "Azurfrog",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "image": "photos/Great_Wall_of_China",
+    "title": "Great Wall of China",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg",
+    "author": "Severin.stalder",
+    "license": "CC BY-SA 3.0"
+  },
+  {
+    "image": "photos/Dome_of_the_Rock",
+    "title": "Dome of the Rock",
+    "url": "https://commons.wikimedia.org/wiki/File:Jerusalem_DomeoftheRock_J65_(cropped).JPG",
+    "author": "Ludvig14",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "image": "photos/Liberation_Tower_Kuwait",
+    "title": "Liberation Tower (Kuwait)",
+    "url": "https://en.wikipedia.org/wiki/File:Liberation_Tower_by_twilight.jpg",
+    "author": "Steve & Jem Copley",
+    "license": "CC-BY-SA-2.0"
+  },
+  {
+    "image": "photos/Al_Jahra_Governorate",
+    "title": "Al Jahra Governorate",
+    "url": "https://commons.wikimedia.org/wiki/File:Jahra-castle.jpg",
+    "author": "The original uploader was Σύμμαχος at Arabic Wikipedia .",
+    "license": "Public domain"
+  },
+  {
+    "image": "photos/Mount_Arafat",
+    "title": "Mount Arafat",
+    "url": "https://commons.wikimedia.org/wiki/File:Pilgrims_cover_Arafat's_roads,_plains_and_mountain_-_Flickr_-_Al_Jazeera_English.jpg",
+    "author": "Al Jazeera English",
+    "license": "CC BY-SA 2.0"
+  },
+  {
+    "image": "photos/Kuwait_Towers",
+    "title": "Kuwait Towers",
+    "url": "https://en.wikipedia.org/wiki/File:Kuwait_Towers_RB.jpg",
+    "author": "Richard Bartz",
+    "license": "CC-BY-SA-3.0"
+  },
+  {
+    "image": "photos/Grand_Mosque_Kuwait",
+    "title": "Grand Mosque (Kuwait)",
+    "url": "https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Exterior_South_Facade_5.jpg",
+    "author": "Zairon",
+    "license": "CC BY 4.0"
+  },
+  {
+    "image": "photos/Kaaba",
+    "title": "Kaaba",
+    "url": "https://commons.wikimedia.org/wiki/File:The_Ka'ba,_Great_Mosque_of_Mecca,_Saudi_Arabia_(4).jpg",
+    "author": "Richard Mortel",
+    "license": "CC BY 2.0"
+  },
+  {
+    "image": "photos/Al-Masjid_an-Nabawi",
+    "title": "Al-Masjid an-Nabawi",
+    "url": "https://commons.wikimedia.org/wiki/File:Masjid_Nabawi_The_Prophet's_Mosque,_Madina.jpg",
+    "author": "Muhammad Mahdi Karim",
+    "license": "GFDL 1.2"
+  },
+  {
+    "image": "photos/Viking_ship",
+    "title": "Viking ship",
+    "url": "https://commons.wikimedia.org/wiki/File:Moragsoorm.jpg",
+    "author": "Viking own archive, Jarmeryk (archiwum własne wikingów, Jarmeryk)",
+    "license": "Attribution"
+  },
+  {
+    "image": "photos/Jamal_Suliman",
+    "title": "Jamal Suliman",
+    "url": "https://commons.wikimedia.org/wiki/File:J_S.jpg",
+    "author": "Jasmineleland",
+    "license": "CC BY-SA 4.0"
+  }
+]
