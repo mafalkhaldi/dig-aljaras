@@ -25,9 +25,12 @@ Never edit `Dig-Aljaras-v2.html` by hand. It is made from the folders below and 
 
 ## A question
 ```json
-{ "points": 400, "question": "...", "answer": "...", "image": "photos/Petra" }
+{ "points": 400, "question": "...", "answer": "...", "image": "photos/Petra", "source": "https://..." }
 ```
-- `points`: 200, 400 or 600. Each category needs at least 2 of each; the game picks 2 at random.
+- `points`: 200, 400 or 600. Each category needs at least 2 of each; the game picks 2 at random, starting with ones not played on this device yet. Aim for 10 of each.
+- `source`: the page that confirms the answer.
+- Add new questions at the end of the file, so saved matches keep working.
+- Do not name another question's answer in a question or clue; both can come up in the same match.
 - Exactly one of: `image`, `lineup`, or `clue` (`{ "symbol": "🏰", "text": "..." }`).
 - `hidePart: true` covers part of the picture until the answer is shown.
 
