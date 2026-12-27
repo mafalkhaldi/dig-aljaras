@@ -26,6 +26,7 @@ export function checkContent({ categories, lineups, credits, images }) {
   };
 
   let unsourced = 0;
+  let unsourcedQuestions = 0;
   const checkList = (list, where) => {
     if (!isText(list.title)) errors.push(where + ': no title');
     if (!isText(list.source)) unsourced++;
@@ -61,6 +62,8 @@ export function checkContent({ categories, lineups, credits, images }) {
       if (![200, 400, 600].includes(q.points)) errors.push(where + ': points must be 200, 400 or 600');
       if (!isText(q.question)) errors.push(where + ': no question text');
       if (!isText(q.answer)) errors.push(where + ': no answer');
+      if (!q.source) unsourcedQuestions++;
+      else if (!/^https:\/\/\S+$/.test(q.source)) errors.push(where + ': source must be a full https link');
       if ([q.image, q.lineup, q.clue].filter(Boolean).length !== 1) errors.push(where + ': needs one of image, lineup or clue');
       if (q.image) needImage(q.image, where);
       if (q.lineup && !lineups.some(l => l.id === q.lineup)) errors.push(where + ': lineup not found: ' + q.lineup);
@@ -95,6 +98,7 @@ export function checkContent({ categories, lineups, credits, images }) {
     if (!isText(x.author)) warnings.push('[Stage 6] No author name for ' + x.image);
   }
   if (unsourced) warnings.push('[Stage 4] ' + unsourced + ' lists have no source link yet');
+  if (unsourcedQuestions) warnings.push('[Stage 4] ' + unsourcedQuestions + ' questions have no source link yet');
   return { errors, warnings };
 }
 

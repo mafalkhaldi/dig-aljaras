@@ -130,6 +130,64 @@ const wrong = await run(() => {
 wrong.forEach(x => console.log('      ' + x));
 check('no wrong answer is accepted by the spelling rule', !wrong.length);
 
+// Question round.
+const Q = () => run(() => ({ ...g, open: modal.open, left: g.until - Date.now(), text: main.innerText }));
+const newQuestion = () => run(() => {
+  modal.close();
+  chosen = { 0: 0, 2: 0, 5: 0, 14: 0, 16: 0, 18: 0 };
+  start();
+  openQ(g.deck.findIndex(d => d.t === 0 && d.value === 200));
+});
+const click = name => page.getByRole('button', { name }).click();
+await newQuestion();
+await page.locator('#question').getByRole('button', { name: 'تراجع' }).click();
+s = await Q();
+check('question: undo returns to the board and keeps the turn', s.cur === null && s.turn === 0 && s.round === 0);
+await newQuestion();
+await page.clock.runFor(10000);
+await click('VAR');
+await page.clock.runFor(60000);
+s = await Q();
+check('VAR hides the answer and stops the clock', !s.reveal && !s.late && s.paused > 19000 && s.paused < 21000);
+await click('كمّل السؤال');
+await page.clock.runFor(100);
+s = await Q();
+check('the question goes on after VAR with the time that was left', !s.reveal && s.paused === null && s.left > 18000 && s.left < 21000);
+await page.clock.runFor(31000);
+s = await Q();
+check('question: when time ends the aids lock', s.late && (await page.locator('.aid:enabled').count()) === 0);
+await click('VAR');
+await click('اعرض الجواب للحكم');
+await page.locator('#modal').getByRole('button', { name: 'صح' }).click();
+s = await Q();
+check('the referee can still accept an answer after time ended', s.score[0] === 200 && s.turn === 1 && s.cur === null);
+await newQuestion();
+await click('مضاعفة');
+await click('اكشف الجواب');
+await click('غلط');
+await click('تراجع');
+s = await Q();
+check('undo after a wrong ruling returns to the ruling', s.reveal && s.power.double === true && s.score[0] === 0);
+await click('صح');
+check('the corrected ruling gives the doubled points', (await Q()).score[0] === 400);
+check('search ignores ة/ه, آ and ال', await run(() => {
+  g = null; chosen = {}; setup();
+  const found = t => { $('#search').value = t; cards(); return [...document.querySelectorAll('.card h3')].map(x => x.textContent); };
+  return found('جمعيه').includes('أغراض جمعية') && found('القران').includes('قرآن') && found('الصحابه').includes('الصحابة') && !found('زززز').length;
+}));
+
+check('five matches in a row repeat no question when a category has 30', await run(() => {
+  seen = new Set();
+  const j = categories.findIndex(c => c.questions.length === 30);
+  const all = [];
+  for (let m = 0; m < 5; m++) for (const id of dealQuestions(categories[j])) { all.push(id); seen.add(questionKey(categories[j].questions[id])); }
+  const next = dealQuestions(categories[j]);
+  // Categories with only 6 questions run out after one match and must deal again.
+  const small = categories.find(c => c.questions.length === 6);
+  small.questions.forEach(q => seen.add(questionKey(q)));
+  return new Set(all).size === 30 && next.length === 6 && new Set(next).size === 6 && new Set(dealQuestions(small)).size === 6;
+}));
+
 let sim = 'ok';
 for (let part = 0; part < 10 && sim.startsWith('ok'); part++) sim = await run(() => {
   for (const id in IMAGES) IMAGES[id] = ''; // rules only, no pictures
