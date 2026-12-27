@@ -21,12 +21,20 @@ function start() {
   board();
 }
 
-// Two random questions from each level: one for each team.
+// The same text can come with another picture, so both make the key.
+const questionKey = q => q.question + '|' + (q.image || q.lineup || '');
+
+// Two random questions from each level: one for each team. Questions not played yet come first.
+// When a level has fewer than two left, its played questions become available again.
 function dealQuestions(category) {
   return [200, 400, 600].flatMap(points => {
-    const ids = [];
-    category.questions.forEach((q, id) => q.points === points && ids.push(id));
-    return shuffle(ids).slice(0, 2);
+    const ids = [...category.questions.keys()].filter(id => category.questions[id].points === points);
+    const played = id => seen.has(questionKey(category.questions[id]));
+    const fresh = shuffle(ids.filter(id => !played(id)));
+    if (fresh.length >= 2) return fresh.slice(0, 2);
+    const old = shuffle(ids.filter(played));
+    old.forEach(id => seen.delete(questionKey(category.questions[id])));
+    return shuffle([...fresh, ...old].slice(0, 2));
   });
 }
 
@@ -105,9 +113,11 @@ function openQ(k) {
   remember();
   g.cur = k;
   if (d.L) return openList(d);
+  seen.add(questionKey(getQuestion(d)));
   g.power = {};
-  g.selected = [];
   g.reveal = false;
+  g.late = false;
+  g.paused = null;
   g.until = turnEnd();
   question();
 }
@@ -116,6 +126,8 @@ function settle(points) {
   modal.close();
   const d = cur();
   if (!d || d.earned !== null) return;
+  remember();
+  g.paused = null;
   d.earned = points;
   g.score[d.t] += points;
   g.blocked[d.t] = false;
@@ -138,7 +150,13 @@ function show() {
 function undo() {
   if (historyStack.length) {
     g = JSON.parse(historyStack.pop());
-    if (g.cur !== null) g.until = turnEnd();
+    if (g.cur !== null) {
+      // Back inside a question or a list: that turn gets its full time and its aids again.
+      g.until = turnEnd();
+      g.paused = null;
+      g.late = false;
+      if (g.list) g.list.late = false;
+    }
     show();
   }
 }

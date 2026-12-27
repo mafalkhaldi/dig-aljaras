@@ -26,7 +26,18 @@ function setup() {
   cards();
 }
 
-const searchText = s => s.replace(/[أإآ]/g, 'ا').toLowerCase();
+// Same letters written differently (ة/ه, أ/آ/ا) and "ال" make no difference in search.
+const searchText = s =>
+  s
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .split(/\s+/)
+    .map(word => word.replace(/^ال/, ''))
+    .join(' ')
+    .trim();
 
 function cards() {
   const term = searchText($('#search').value.trim());

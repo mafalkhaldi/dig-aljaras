@@ -15,7 +15,7 @@ const img = (id, className = '') => '<img class="' + className + '" alt="" src="
 
 function shuffle(items) {
   const a = [...items];
-  for (let j = a.length - 1; j; j--) {
+  for (let j = a.length - 1; j > 0; j--) {
     const k = Math.floor(Math.random() * (j + 1));
     [a[k], a[j]] = [a[j], a[k]];
   }
@@ -26,10 +26,18 @@ const arabic = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
 // A short bell made by the browser, so no sound file is needed.
 let audio;
-function ring() {
+function wakeSound() {
   try {
     audio ??= new (window.AudioContext || window.webkitAudioContext)();
     audio.resume();
+  } catch {}
+}
+// Phones allow sound only after a touch, and the bell rings from a timer, so every touch prepares it.
+document.addEventListener('click', wakeSound, true);
+
+function ring() {
+  wakeSound();
+  try {
     [880, 660].forEach((hz, i) => {
       const at = audio.currentTime + i * 0.28;
       const tone = audio.createOscillator();

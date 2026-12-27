@@ -16,6 +16,7 @@ let chosen = {}; // category index -> 0 (questions) or 1 (list)
 let names = [...DEFAULT_NAMES];
 let historyStack = []; // JSON snapshots for undo
 let settings = { ...DEFAULT_SETTINGS };
+let seen = new Set(); // questions opened in any match on this device, so new matches bring new ones
 let filter = 0;
 let interval;
 
@@ -30,7 +31,7 @@ const remember = () => historyStack.push(JSON.stringify(g));
 
 function save() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: SAVE_VERSION, g, historyStack, chosen, names, settings }));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: SAVE_VERSION, g, historyStack, chosen, names, settings, seen: [...seen] }));
   } catch {}
 }
 
@@ -38,9 +39,13 @@ function load() {
   try {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (!data) return;
-    names = data.names;
-    settings = { ...DEFAULT_SETTINGS, ...data.settings };
-    if (data.version === SAVE_VERSION) ({ g, chosen, historyStack } = data);
+    if (Array.isArray(data.names)) names = DEFAULT_NAMES.map((name, t) => (typeof data.names[t] === 'string' ? data.names[t] : name));
+    for (const key in DEFAULT_SETTINGS) if (data.settings?.[key] > 0) settings[key] = data.settings[key];
+    if (Array.isArray(data.seen)) seen = new Set(data.seen);
+    if (data.version !== SAVE_VERSION) return;
+    g = data.g || null;
+    chosen = data.chosen || {};
+    historyStack = Array.isArray(data.historyStack) ? data.historyStack : [];
   } catch {}
 }
 

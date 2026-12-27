@@ -27,7 +27,7 @@ const QUESTION_AIDS = [['double', 'مضاعفة ×٢'], ['block', 'حجب ×٢ �
 
 function aidLocked(aid, t) {
   const other = 1 - t;
-  if (g.used[t][aid]) return true;
+  if (g.late || g.used[t][aid]) return true;
   if (aid === 'double') return g.blocked[t];
   return g.used[other].double || g.blocked[other] || !g.deck.some(x => !x.L && x.t !== t && x.earned === null);
 }
@@ -37,6 +37,11 @@ function question() {
   const { j, t, value } = d;
   const q = getQuestion(d);
   const P = g.power;
+  const sameScreen = !!$('#question');
+  if (g.paused != null && !modal.open) {
+    g.until = Date.now() + g.paused;
+    g.paused = null;
+  }
 
   let html =
     box('<span>' + categories[j].name + ' · ' + team(t) + '</span><span class="clock" id="clock"></span>', 'between') +
@@ -44,20 +49,23 @@ function question() {
 
   if (!g.reveal) {
     const aids = QUESTION_AIDS.map(([aid, label]) =>
-      button((P[aid] ? '✓ ' : '') + label, "power('" + aid + "')", 'sm ' + (P[aid] ? 'active' : ''), aidLocked(aid, t))
+      button((P[aid] ? '✓ ' : '') + label, "power('" + aid + "')", 'sm aid ' + (P[aid] ? 'active' : ''), aidLocked(aid, t))
     );
     html += box(aids.join(''), 'flex tools');
     if (g.blocked[t]) html += '<p>الخصم حجب مضاعفتكم لهالسؤال</p>';
     if (P.block) html += '<p>انحجبت مضاعفة الخصم بسؤاله المباشر الجاي</p>';
-    html += box(button('اكشف الجواب', 'reveal()', 'go') + button('VAR · الحكم', 'review()', 'sm'), 'flex');
+    html += box(
+      button('اكشف الجواب', 'reveal()', 'go') + button('VAR · الحكم', 'review()', 'sm') + button('↶ تراجع', 'undo()', 'sm'),
+      'flex tools'
+    );
   } else {
     html +=
       box(esc(q.answer), 'solution') +
       box(button('صح +' + total(), 'settle(total())', 'go') + button('غلط · صفر', 'settle(0)')) +
-      button('VAR · تعديل الحكم', 'review()', 'sm');
+      button('↶ تراجع', 'undo()', 'sm');
   }
 
-  paint(score() + '<section>' + html + '</section>');
+  paint(score() + '<section id="question">' + html + '</section>', sameScreen);
   tick();
   if (!g.reveal) interval = setInterval(tick, 250);
 }
@@ -69,12 +77,22 @@ function clockText() {
 }
 
 function tick() {
-  if (g.reveal) $('#clock').textContent = '✓';
-  else if (!clockText()) clearInterval(interval);
+  if (g.reveal) {
+    $('#clock').textContent = '✓';
+    return;
+  }
+  if (clockText()) return;
+  clearInterval(interval);
+  if (g.late) return;
+  g.late = true;
+  document.querySelectorAll('.aid').forEach(x => (x.disabled = true));
+  ring();
+  save();
 }
 
 function power(aid) {
-  if (g.reveal || g.used[g.turn][aid]) return;
+  if (g.reveal || aidLocked(aid, g.turn)) return;
+  remember();
   g.used[g.turn][aid] = g.power[aid] = true;
   if (aid === 'block') g.blocked[1 - g.turn] = true;
   question();
@@ -83,19 +101,37 @@ function power(aid) {
 const total = () => cur().value * (g.power.double ? 2 : 1);
 
 function reveal() {
+  if (g.reveal) return;
+  remember();
   g.reveal = true;
   question();
 }
 
+// VAR stops the clock. The answer stays hidden until the referee asks for it, and the question can go on after.
 function review() {
-  reveal();
-  const max = total();
+  if (g.reveal) return;
+  clearInterval(interval);
+  g.paused = Math.max(0, g.until - Date.now());
+  save();
   pop(
-    'VAR · قرار الحكم',
-    '<p>' + team(g.turn) + ' · ' + esc(getQuestion(cur()).answer) +
-      '</p><p>للاعتراض أو قبول جواب مكافئ، اختار النقاط المستحقة.</p><select id="varPoints"><option>0</option><option>' +
-      max + '</option></select> ' +
-      button('اعتماد', "settle(Number(document.getElementById('varPoints').value))", 'primary'),
-    'رجوع للكشف'
+    'VAR · الحكم',
+    '<p>الوقت واقف.</p><p>إذا عرضت الجواب بيطلع على الشاشة. تأكد إن الفريقين ما يشوفونه.</p>' +
+      button('اعرض الجواب للحكم', 'reviewAnswer()', 'primary'),
+    'كمّل السؤال'
   );
 }
+
+function reviewAnswer() {
+  pop(
+    'VAR · قرار الحكم',
+    box(esc(getQuestion(cur()).answer), 'solution') +
+      '<p>احكم على جواب ' + team(g.turn) + '، أو ارجع للسؤال ويكمل الوقت.</p>' +
+      box(button('صح +' + total(), 'settle(total())', 'primary') + button('غلط · صفر', 'settle(0)')),
+    'كمّل السؤال'
+  );
+}
+
+// Closing VAR in any way, the Esc key included, lets the clock go on.
+modal.addEventListener('close', () => {
+  if (g?.paused != null && !modal.open) question();
+});
