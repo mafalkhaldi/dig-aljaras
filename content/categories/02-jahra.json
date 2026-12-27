@@ -10,7 +10,8 @@
       "question": "شنو اسم هالمعلم بالجهراء؟",
       "answer": "القصر الأحمر",
       "image": "photos/Al_Jahra_Governorate",
-      "hidePart": true
+      "hidePart": true,
+      "source": "https://ar.wikipedia.org/wiki/القصر_الأحمر_(الكويت)"
     },
     {
       "points": 200,
@@ -19,7 +20,8 @@
       "clue": {
         "symbol": "🏰",
         "text": "الجهراء • ١٩٢٠"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/القصر_الأحمر_(الكويت)"
     },
     {
       "points": 400,
@@ -28,7 +30,8 @@
       "clue": {
         "symbol": "🌊",
         "text": "شرق الجهراء"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/كاظمة"
     },
     {
       "points": 400,
@@ -37,7 +40,8 @@
       "clue": {
         "symbol": "🏰",
         "text": "١٩٢٠ م"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/معركة_الجهراء"
     },
     {
       "points": 600,
@@ -46,7 +50,8 @@
       "clue": {
         "symbol": "🦩",
         "text": "طيور مهاجرة"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/محمية_الجهراء"
     },
     {
       "points": 600,
@@ -55,7 +60,248 @@
       "clue": {
         "symbol": "📅",
         "text": "١٩٢٠ م"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/معركة_الجهراء"
+    },
+    {
+      "points": 200,
+      "question": "منو حاكم الكويت اللي بنى القصر الأحمر؟",
+      "answer": "الشيخ مبارك الصباح (مبارك الكبير)",
+      "clue": {
+        "symbol": "🏰",
+        "text": "حاكم الكويت السابع"
+      },
+      "source": "https://ar.wikipedia.org/wiki/القصر_الأحمر_(الكويت)"
+    },
+    {
+      "points": 200,
+      "question": "من شنو مبنية جدران القصر الأحمر؟",
+      "answer": "الطين",
+      "clue": {
+        "symbol": "🧱",
+        "text": "منها أخذ القصر لونه"
+      },
+      "source": "https://ar.wikipedia.org/wiki/القصر_الأحمر_(الكويت)"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم أكبر جزيرة كويتية، وهي تابعة لمحافظة الجهراء؟",
+      "answer": "بوبيان",
+      "clue": {
+        "symbol": "🏝️",
+        "text": "أقصى الشمال"
+      },
+      "source": "https://ar.wikipedia.org/wiki/بوبيان"
+    },
+    {
+      "points": 200,
+      "question": "منو قاد قوات الإخوان في معركة الجهراء؟",
+      "answer": "فيصل الدويش",
+      "clue": {
+        "symbol": "⚔️",
+        "text": "شيخ قبيلة مطير"
+      },
+      "source": "https://ar.wikipedia.org/wiki/معركة_الجهراء"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم المنطقة الزراعية على حدود العراق، التابعة لمحافظة الجهراء؟",
+      "answer": "العبدلي",
+      "clue": {
+        "symbol": "🌾",
+        "text": "مزارع الشمال"
+      },
+      "source": "https://ar.wikipedia.org/wiki/العبدلي_(الكويت)"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم المدينة الكبيرة المخطط لها في منطقة الصبية؟",
+      "answer": "مدينة الحرير",
+      "clue": {
+        "symbol": "🏙️",
+        "text": "رؤية ٢٠٣٥"
+      },
+      "source": "https://ar.wikipedia.org/wiki/الصبية"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم الجسر اللي يربط مدينة الكويت بالصبية؟",
+      "answer": "جسر الشيخ جابر الأحمد",
+      "clue": {
+        "symbol": "🌉",
+        "text": "من أطول الجسور البحرية بالعالم"
+      },
+      "source": "https://ar.wikipedia.org/wiki/الصبية"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم المدينة السكنية اللي تعتبر أكبر مشروع سكني بالكويت، قرب الجهراء؟",
+      "answer": "مدينة المطلاع",
+      "clue": {
+        "symbol": "🏘️",
+        "text": "أكثر من ٢٨ ألف وحدة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/جنوب_المطلاع"
+    },
+    {
+      "points": 400,
+      "question": "بأي سنة افتتحوا الجسر اللي يربط مدينة الكويت بالصبية؟",
+      "answer": "٢٠١٩",
+      "clue": {
+        "symbol": "🌉",
+        "text": "بدأ بناؤه سنة ٢٠١٣"
+      },
+      "source": "https://en.wikipedia.org/wiki/Sheikh_Jaber_Al-Ahmad_Al-Sabah_Causeway"
+    },
+    {
+      "points": 400,
+      "question": "بأي سنة تشكّلت محافظة الجهراء؟",
+      "answer": "١٩٧٩",
+      "clue": {
+        "symbol": "🗺️",
+        "text": "السبعينات"
+      },
+      "source": "https://ar.wikipedia.org/wiki/محافظة_الجهراء"
+    },
+    {
+      "points": 400,
+      "question": "بأي سنة تأسس نادي الجهراء الرياضي؟",
+      "answer": "١٩٦٦",
+      "clue": {
+        "symbol": "⚽",
+        "text": "الستينات"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نادي_الجهراء"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم المعركة اللي انتصر فيها خالد بن الوليد على الفرس في أرض كاظمة؟",
+      "answer": "ذات السلاسل",
+      "clue": {
+        "symbol": "⛓️",
+        "text": "سنة ١٢ هـ"
+      },
+      "source": "https://ar.wikipedia.org/wiki/كاظمة"
+    },
+    {
+      "points": 400,
+      "question": "شنو لقب نادي الجهراء؟",
+      "answer": "أبناء الشهداء",
+      "clue": {
+        "symbol": "⚽",
+        "text": "تأسس باسم نادي الشهداء"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نادي_الجهراء"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم المرتفعات الصخرية شمال شرق الجهراء؟",
+      "answer": "جال الزور",
+      "clue": {
+        "symbol": "⛰️",
+        "text": "تبعد ٥٥ كم عن مدينة الكويت"
+      },
+      "source": "https://ar.wikipedia.org/wiki/جال_الزور"
+    },
+    {
+      "points": 400,
+      "question": "أي شاعر أموي تعتبر كاظمة موطنه، وذكرها وايد بشعره؟",
+      "answer": "الفرزدق",
+      "clue": {
+        "symbol": "🪶",
+        "text": "خصمه بالهجاء جرير"
+      },
+      "source": "https://ar.wikipedia.org/wiki/كاظمة"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم الجزيرة التابعة للجهراء اللي تقع شمال أكبر جزيرة كويتية؟",
+      "answer": "وربة",
+      "clue": {
+        "symbol": "🏝️",
+        "text": "أقصى شمال الكويت"
+      },
+      "source": "https://ar.wikipedia.org/wiki/بوبيان"
+    },
+    {
+      "points": 600,
+      "question": "بأي موسم فاز نادي الجهراء بالدوري الكويتي الممتاز، لقبه الوحيد؟",
+      "answer": "١٩٨٩/١٩٩٠",
+      "clue": {
+        "symbol": "🏆",
+        "text": "الموسم اللي قبل الغزو"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نادي_الجهراء"
+    },
+    {
+      "points": 600,
+      "question": "منو قائد الفرس اللي واجه خالد بن الوليد في أرض كاظمة؟",
+      "answer": "هرمز",
+      "clue": {
+        "symbol": "⛓️",
+        "text": "سنة ١٢ هـ"
+      },
+      "source": "https://ar.wikipedia.org/wiki/كاظمة"
+    },
+    {
+      "points": 600,
+      "question": "كم غرفة في القصر الأحمر؟",
+      "answer": "٣٣ غرفة",
+      "clue": {
+        "symbol": "🚪",
+        "text": "بين ٣٠ و٤٠"
+      },
+      "source": "https://ar.wikipedia.org/wiki/القصر_الأحمر_(الكويت)"
+    },
+    {
+      "points": 600,
+      "question": "منو حاكم المحمرة اللي توسط بالصلح بين الكويت ونجد بعد معركة الجهراء؟",
+      "answer": "الشيخ خزعل الكعبي",
+      "clue": {
+        "symbol": "🤝",
+        "text": "حاكم المحمرة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/معركة_الجهراء"
+    },
+    {
+      "points": 600,
+      "question": "منو الرحالة الدمشقي اللي ذكر الجهراء بمخطوطته سنة ١٧٠٩؟",
+      "answer": "مرتضى بن علوان",
+      "clue": {
+        "symbol": "📜",
+        "text": "أقدم ذكر للجهراء"
+      },
+      "source": "https://ar.wikipedia.org/wiki/الجهراء"
+    },
+    {
+      "points": 600,
+      "question": "وين نزل الإخوان لما انسحبوا من الجهراء بعد المعركة؟",
+      "answer": "الصبيحية",
+      "clue": {
+        "symbol": "🏕️",
+        "text": "جنوب الكويت"
+      },
+      "source": "https://ar.wikipedia.org/wiki/معركة_الجهراء"
+    },
+    {
+      "points": 600,
+      "question": "لأي فترة تاريخية يرجع الفخار القديم اللي لقوه بموقع بحرة ١ في الصبية؟",
+      "answer": "فترة العبيد",
+      "clue": {
+        "symbol": "🏺",
+        "text": "حضارة قديمة من جنوب العراق"
+      },
+      "source": "https://ar.wikipedia.org/wiki/الصبية"
+    },
+    {
+      "points": 600,
+      "question": "شنو اسم الآبار اللي صار عليها الخلاف الحدودي قبل معركة الجهراء سنة ١٩٢٠؟",
+      "answer": "آبار قرية",
+      "clue": {
+        "symbol": "💧",
+        "text": "بنوا عندها هجرة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/معركة_الجهراء"
     }
   ],
   "lists": [

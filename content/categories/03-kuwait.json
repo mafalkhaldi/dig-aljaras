@@ -10,14 +10,16 @@
       "question": "شنو اسم هالمعلم على شارع الخليج؟",
       "answer": "أبراج الكويت",
       "image": "photos/Kuwait_Towers",
-      "hidePart": true
+      "hidePart": true,
+      "source": "https://ar.wikipedia.org/wiki/أبراج_الكويت"
     },
     {
       "points": 200,
       "question": "شنو اسم هالمسجد المقابل لقصر السيف؟",
       "answer": "المسجد الكبير أو مسجد الدولة الكبير",
       "image": "photos/Grand_Mosque_Kuwait",
-      "hidePart": true
+      "hidePart": true,
+      "source": "https://en.wikipedia.org/wiki/Seif_Palace"
     },
     {
       "points": 400,
@@ -26,23 +28,26 @@
       "clue": {
         "symbol": "🇰🇼",
         "text": "١٩ يونيو"
-      }
+      },
+      "source": "https://en.wikipedia.org/wiki/Abdullah_Al-Salim_Al-Sabah"
     },
     {
       "points": 400,
       "question": "شنو اسم هالبرج المخصص للاتصالات؟",
       "answer": "برج التحرير",
       "image": "photos/Liberation_Tower_Kuwait",
-      "hidePart": true
+      "hidePart": true,
+      "source": "https://en.wikipedia.org/wiki/Liberation_Tower_(Kuwait)"
     },
     {
       "points": 600,
-      "question": "منو أول رئيس لمجلس الأمة المنتخب سنة ١٩٦٣؟",
+      "question": "منو كان رئيس مجلس الأمة المنتخب سنة ١٩٦٣؟",
       "answer": "عبدالعزيز حمد الصقر",
       "clue": {
         "symbol": "🏛️",
-        "text": "المجلس الأول"
-      }
+        "text": "أول مجلس بعد المجلس التأسيسي"
+      },
+      "source": "https://ar.wikipedia.org/wiki/عبد_العزيز_الصقر"
     },
     {
       "points": 600,
@@ -51,7 +56,248 @@
       "clue": {
         "symbol": "🛢️",
         "text": "٣٠ يونيو ١٩٤٦"
-      }
+      },
+      "source": "https://en.wikipedia.org/wiki/Ahmadi_Governorate"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم عملة الكويت؟",
+      "answer": "الدينار الكويتي",
+      "clue": {
+        "symbol": "💵",
+        "text": "فيها ١٠٠٠ فلس"
+      },
+      "source": "https://en.wikipedia.org/wiki/Kuwaiti_dinar"
+    },
+    {
+      "points": 200,
+      "question": "كم محافظة بالكويت؟",
+      "answer": "٦ محافظات",
+      "clue": {
+        "symbol": "🗺️",
+        "text": "العاصمة وحولي و..."
+      },
+      "source": "https://en.wikipedia.org/wiki/Governorates_of_Kuwait"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم الجزيرة الكويتية اللي فيها آثار يونانية ودلمونية؟",
+      "answer": "فيلكا",
+      "clue": {
+        "symbol": "🏺",
+        "text": "قبال مدينة الكويت"
+      },
+      "source": "https://en.wikipedia.org/wiki/Failaka_Island"
+    },
+    {
+      "points": 200,
+      "question": "كم لون بعلم الكويت؟",
+      "answer": "٤ ألوان",
+      "clue": {
+        "symbol": "🎨",
+        "text": "عدّوهم بدون ما تطالعون"
+      },
+      "source": "https://en.wikipedia.org/wiki/Flag_of_Kuwait"
+    },
+    {
+      "points": 200,
+      "question": "بأي سنة صار الغزو العراقي للكويت؟",
+      "answer": "١٩٩٠",
+      "clue": {
+        "symbol": "📅",
+        "text": "٢ أغسطس"
+      },
+      "source": "https://en.wikipedia.org/wiki/Iraqi_invasion_of_Kuwait"
+    },
+    {
+      "points": 200,
+      "question": "بأي شهر تحتفل الكويت بالعيد الوطني وعيد التحرير؟",
+      "answer": "فبراير",
+      "clue": {
+        "symbol": "🎉",
+        "text": "يومين ورا بعض"
+      },
+      "source": "https://en.wikipedia.org/wiki/Public_holidays_in_Kuwait"
+    },
+    {
+      "points": 200,
+      "question": "شنو كان الأهل يطلعون من قاع البحر قبل النفط؟",
+      "answer": "اللؤلؤ",
+      "clue": {
+        "symbol": "🌊",
+        "text": "موسم الغوص"
+      },
+      "source": "https://en.wikipedia.org/wiki/History_of_Kuwait"
+    },
+    {
+      "points": 200,
+      "question": "شنو الدولتين اللي لهم حدود برية مع الكويت؟",
+      "answer": "السعودية والعراق",
+      "clue": {
+        "symbol": "🧭",
+        "text": "شمال وجنوب"
+      },
+      "source": "https://en.wikipedia.org/wiki/Kuwait"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم أكبر حقل نفط بالكويت؟",
+      "answer": "برقان",
+      "clue": {
+        "symbol": "🛢️",
+        "text": "جنوب الكويت"
+      },
+      "source": "https://en.wikipedia.org/wiki/Burgan_field"
+    },
+    {
+      "points": 400,
+      "question": "بأي سنة لعب منتخب الكويت في كأس العالم؟",
+      "answer": "١٩٨٢",
+      "clue": {
+        "symbol": "⚽",
+        "text": "بإسبانيا"
+      },
+      "source": "https://en.wikipedia.org/wiki/Kuwait_national_football_team"
+    },
+    {
+      "points": 400,
+      "question": "بأي سنة فازت الكويت بكأس آسيا؟",
+      "answer": "١٩٨٠",
+      "clue": {
+        "symbol": "🏆",
+        "text": "على أرضها"
+      },
+      "source": "https://en.wikipedia.org/wiki/1980_AFC_Asian_Cup"
+    },
+    {
+      "points": 400,
+      "question": "شنو الاسم الإغريقي القديم للجزيرة الكويتية المشهورة بآثارها؟",
+      "answer": "إيكاروس",
+      "clue": {
+        "symbol": "🏛️",
+        "text": "نفس اسم جزيرة يونانية"
+      },
+      "source": "https://en.wikipedia.org/wiki/Failaka_Island"
+    },
+    {
+      "points": 400,
+      "question": "بأي مدينة سعودية كان مقر الحكومة الكويتية وقت الغزو؟",
+      "answer": "الطائف",
+      "clue": {
+        "symbol": "⛰️",
+        "text": "مدينة جبلية"
+      },
+      "source": "https://en.wikipedia.org/wiki/Iraqi_invasion_of_Kuwait"
+    },
+    {
+      "points": 400,
+      "question": "شنو الاسم القديم لمدينة الكويت، تصغير كلمة «قرن»؟",
+      "answer": "القرين",
+      "clue": {
+        "symbol": "📜",
+        "text": "كان بالخرايط القديمة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/مدينة_الكويت"
+    },
+    {
+      "points": 400,
+      "question": "منو كان أمير الكويت وقت الاستقلال؟",
+      "answer": "الشيخ عبدالله السالم الصباح",
+      "clue": {
+        "symbol": "🇰🇼",
+        "text": "أبو الدستور"
+      },
+      "source": "https://en.wikipedia.org/wiki/Abdullah_Al-Salim_Al-Sabah"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم أطول برج بالكويت؟",
+      "answer": "برج الحمراء",
+      "clue": {
+        "symbol": "🏙️",
+        "text": "٤١٤ متر تقريبًا"
+      },
+      "source": "https://en.wikipedia.org/wiki/Al_Hamra_Tower"
+    },
+    {
+      "points": 600,
+      "question": "منو كتب كلمات النشيد الوطني الكويتي؟",
+      "answer": "أحمد مشاري العدواني",
+      "clue": {
+        "symbol": "🎼",
+        "text": "وطني الكويت سلمت للمجد"
+      },
+      "source": "https://en.wikipedia.org/wiki/National_Anthem_of_Kuwait"
+    },
+    {
+      "points": 600,
+      "question": "منو لحّن النشيد الوطني الكويتي؟",
+      "answer": "إبراهيم الصولة",
+      "clue": {
+        "symbol": "🎼",
+        "text": "وطني الكويت سلمت للمجد"
+      },
+      "source": "https://en.wikipedia.org/wiki/National_Anthem_of_Kuwait"
+    },
+    {
+      "points": 600,
+      "question": "منو المعماري الدنماركي اللي صمم مبنى مجلس الأمة؟",
+      "answer": "يورن أوتزون",
+      "clue": {
+        "symbol": "🏛️",
+        "text": "وهو مصمم أوبرا سيدني"
+      },
+      "source": "https://en.wikipedia.org/wiki/Kuwait_National_Assembly_Building"
+    },
+    {
+      "points": 600,
+      "question": "منو أول رياضي كويتي فاز بميدالية أولمبية؟",
+      "answer": "فهيد الديحاني",
+      "clue": {
+        "symbol": "🎯",
+        "text": "رماية • سيدني ٢٠٠٠"
+      },
+      "source": "https://en.wikipedia.org/wiki/Fehaid_Al-Deehani"
+    },
+    {
+      "points": 600,
+      "question": "شنو اسم أول مدرسة نظامية بالكويت؟",
+      "answer": "المدرسة المباركية",
+      "clue": {
+        "symbol": "🏫",
+        "text": "سنة ١٩١١"
+      },
+      "source": "https://ar.wikipedia.org/wiki/المدرسة_المباركية"
+    },
+    {
+      "points": 600,
+      "question": "بأي سنة صدر دستور الكويت؟",
+      "answer": "١٩٦٢",
+      "clue": {
+        "symbol": "📜",
+        "text": "١١ نوفمبر"
+      },
+      "source": "https://en.wikipedia.org/wiki/Constitution_of_Kuwait"
+    },
+    {
+      "points": 600,
+      "question": "بأي سنة وقّع الشيخ مبارك اتفاقية الحماية مع بريطانيا؟",
+      "answer": "١٨٩٩",
+      "clue": {
+        "symbol": "🤝",
+        "text": "آخر القرن التاسع عشر"
+      },
+      "source": "https://en.wikipedia.org/wiki/Anglo-Kuwaiti_Agreement_of_1899"
+    },
+    {
+      "points": 600,
+      "question": "شنو اسم البيت اللي صارت فيه معركة المقاومة الكويتية المشهورة سنة ١٩٩١؟",
+      "answer": "بيت القرين",
+      "clue": {
+        "symbol": "🕊️",
+        "text": "صار متحف للشهداء"
+      },
+      "source": "https://ar.wikipedia.org/wiki/بيت_القرين"
     }
   ],
   "lists": [

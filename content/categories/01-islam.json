@@ -9,19 +9,22 @@
       "points": 200,
       "question": "ما قبلة المسلمين؟",
       "answer": "الكعبة المشرفة",
-      "image": "photos/Kaaba"
+      "image": "photos/Kaaba",
+      "source": "https://ar.wikipedia.org/wiki/قبلة"
     },
     {
       "points": 200,
       "question": "في أي مدينة يقع هذا المسجد؟",
       "answer": "المدينة المنورة",
-      "image": "photos/Al-Masjid_an-Nabawi"
+      "image": "photos/Al-Masjid_an-Nabawi",
+      "source": "https://ar.wikipedia.org/wiki/المسجد_النبوي"
     },
     {
       "points": 400,
       "question": "في أي يوم من ذي الحجة يقف الحجاج بعرفة؟",
       "answer": "التاسع",
-      "image": "photos/Mount_Arafat"
+      "image": "photos/Mount_Arafat",
+      "source": "https://ar.wikipedia.org/wiki/يوم_عرفة"
     },
     {
       "points": 400,
@@ -30,7 +33,8 @@
       "clue": {
         "symbol": "⛰️",
         "text": "جبل النور"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/غار_حراء"
     },
     {
       "points": 600,
@@ -39,7 +43,8 @@
       "clue": {
         "symbol": "🕋",
         "text": "المدينة ← مكة"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/مسجد_ذي_الحليفة"
     },
     {
       "points": 600,
@@ -48,7 +53,248 @@
       "clue": {
         "symbol": "🌙",
         "text": "رمضان"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/صوم_شهر_رمضان"
+    },
+    {
+      "points": 200,
+      "question": "كم عدد الصلوات المفروضة في اليوم والليلة؟",
+      "answer": "خمس صلوات",
+      "clue": {
+        "symbol": "🕌",
+        "text": "من الفجر إلى العشاء"
+      },
+      "source": "https://ar.wikipedia.org/wiki/الصلاة_في_الإسلام"
+    },
+    {
+      "points": 200,
+      "question": "من أول الخلفاء الراشدين؟",
+      "answer": "أبو بكر الصديق",
+      "clue": {
+        "symbol": "📜",
+        "text": "صاحب النبي ﷺ في الغار"
+      },
+      "source": "https://ar.wikipedia.org/wiki/أبو_بكر_الصديق"
+    },
+    {
+      "points": 200,
+      "question": "من أولى زوجات النبي ﷺ؟",
+      "answer": "خديجة بنت خويلد",
+      "clue": {
+        "symbol": "📜",
+        "text": "أم المؤمنين"
+      },
+      "source": "https://ar.wikipedia.org/wiki/خديجة_بنت_خويلد"
+    },
+    {
+      "points": 200,
+      "question": "في أي شهر تكون ليلة القدر؟",
+      "answer": "رمضان",
+      "clue": {
+        "symbol": "🌙",
+        "text": "خير من ألف شهر"
+      },
+      "source": "https://ar.wikipedia.org/wiki/ليلة_القدر"
+    },
+    {
+      "points": 200,
+      "question": "كم ركعة في صلاة الفجر المفروضة؟",
+      "answer": "ركعتان",
+      "clue": {
+        "symbol": "🌅",
+        "text": "قبل شروق الشمس"
+      },
+      "source": "https://ar.wikipedia.org/wiki/صلاة_الفجر"
+    },
+    {
+      "points": 200,
+      "question": "كم شوطًا في الطواف حول الكعبة؟",
+      "answer": "سبعة أشواط",
+      "clue": {
+        "symbol": "🕋",
+        "text": "تبدأ من الحجر الأسود"
+      },
+      "source": "https://ar.wikipedia.org/wiki/طواف"
+    },
+    {
+      "points": 200,
+      "question": "من مؤذن النبي ﷺ؟",
+      "answer": "بلال بن رباح",
+      "clue": {
+        "symbol": "🕌",
+        "text": "قال: أحدٌ أحد"
+      },
+      "source": "https://ar.wikipedia.org/wiki/بلال_بن_رباح"
+    },
+    {
+      "points": 200,
+      "question": "ما اسم العيد الذي يكون في أول شوال؟",
+      "answer": "عيد الفطر",
+      "clue": {
+        "symbol": "🎉",
+        "text": "بعد عبادة الصيام"
+      },
+      "source": "https://ar.wikipedia.org/wiki/عيد_الفطر"
+    },
+    {
+      "points": 400,
+      "question": "ما نسبة زكاة المال؟",
+      "answer": "ربع العشر (٢٫٥٪)",
+      "clue": {
+        "symbol": "💰",
+        "text": "على النصاب إذا حال عليه الحول"
+      },
+      "source": "https://ar.wikipedia.org/wiki/زكاة"
+    },
+    {
+      "points": 400,
+      "question": "ماذا كان اسم المدينة المنورة قبل الهجرة؟",
+      "answer": "يثرب",
+      "clue": {
+        "symbol": "🌴",
+        "text": "تبدأ بحرف الياء"
+      },
+      "source": "https://ar.wikipedia.org/wiki/المدينة_المنورة"
+    },
+    {
+      "points": 400,
+      "question": "ما أول مسجد بُني في الإسلام؟",
+      "answer": "مسجد قباء",
+      "clue": {
+        "symbol": "🕌",
+        "text": "عند وصول النبي ﷺ إلى المدينة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/مسجد_قباء"
+    },
+    {
+      "points": 400,
+      "question": "من عم النبي ﷺ الملقب بأسد الله؟",
+      "answer": "حمزة بن عبد المطلب",
+      "clue": {
+        "symbol": "⚔️",
+        "text": "سيد الشهداء"
+      },
+      "source": "https://ar.wikipedia.org/wiki/حمزة_بن_عبد_المطلب"
+    },
+    {
+      "points": 400,
+      "question": "إلى أين كان المسلمون يتجهون في الصلاة قبل تحويل القبلة إلى الكعبة؟",
+      "answer": "بيت المقدس (المسجد الأقصى)",
+      "clue": {
+        "symbol": "🧭",
+        "text": "القبلة الأولى"
+      },
+      "source": "https://ar.wikipedia.org/wiki/قبلة"
+    },
+    {
+      "points": 400,
+      "question": "من مرضعة النبي ﷺ من بني سعد؟",
+      "answer": "حليمة السعدية",
+      "clue": {
+        "symbol": "🏜️",
+        "text": "بادية بني سعد"
+      },
+      "source": "https://ar.wikipedia.org/wiki/حليمة_السعدية"
+    },
+    {
+      "points": 400,
+      "question": "في أي سنة هجرية وقعت غزوة بدر؟",
+      "answer": "الثانية للهجرة",
+      "clue": {
+        "symbol": "⚔️",
+        "text": "يوم الفرقان"
+      },
+      "source": "https://ar.wikipedia.org/wiki/غزوة_بدر"
+    },
+    {
+      "points": 400,
+      "question": "ما اسم العام الذي وُلد فيه النبي ﷺ؟",
+      "answer": "عام الفيل",
+      "clue": {
+        "symbol": "🕋",
+        "text": "أبرهة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/محمد"
+    },
+    {
+      "points": 600,
+      "question": "في أي سنة هجرية كان صلح الحديبية؟",
+      "answer": "السادسة للهجرة",
+      "clue": {
+        "symbol": "🤝",
+        "text": "بين المسلمين وقريش"
+      },
+      "source": "https://ar.wikipedia.org/wiki/صلح_الحديبية"
+    },
+    {
+      "points": 600,
+      "question": "من أول شهيدة في الإسلام؟",
+      "answer": "سمية بنت خياط",
+      "clue": {
+        "symbol": "📜",
+        "text": "أم عمار بن ياسر"
+      },
+      "source": "https://ar.wikipedia.org/wiki/سمية_بنت_خباط"
+    },
+    {
+      "points": 600,
+      "question": "من الصحابي الذي أشار بحفر الخندق حول المدينة؟",
+      "answer": "سلمان الفارسي",
+      "clue": {
+        "symbol": "⛏️",
+        "text": "غزوة الأحزاب"
+      },
+      "source": "https://ar.wikipedia.org/wiki/غزوة_الخندق"
+    },
+    {
+      "points": 600,
+      "question": "من الصحابي الذي أرسله النبي ﷺ إلى المدينة قبل الهجرة ليعلم أهلها الإسلام؟",
+      "answer": "مصعب بن عمير",
+      "clue": {
+        "symbol": "📖",
+        "text": "أول سفير في الإسلام"
+      },
+      "source": "https://ar.wikipedia.org/wiki/مصعب_بن_عمير"
+    },
+    {
+      "points": 600,
+      "question": "من الصحابي الذي كلّفه الخليفة الأول بجمع القرآن؟",
+      "answer": "زيد بن ثابت",
+      "clue": {
+        "symbol": "📖",
+        "text": "من كُتّاب الوحي"
+      },
+      "source": "https://ar.wikipedia.org/wiki/زيد_بن_ثابت"
+    },
+    {
+      "points": 600,
+      "question": "ما لقب ملك الحبشة الذي استقبل المسلمين المهاجرين؟",
+      "answer": "النجاشي",
+      "clue": {
+        "symbol": "👑",
+        "text": "اسمه أصحمة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/أصحمة_النجاشي"
+    },
+    {
+      "points": 600,
+      "question": "من الصحابي الملقب بأمين هذه الأمة؟",
+      "answer": "أبو عبيدة بن الجراح",
+      "clue": {
+        "symbol": "📜",
+        "text": "من العشرة المبشرين بالجنة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/أبو_عبيدة_بن_الجراح"
+    },
+    {
+      "points": 600,
+      "question": "في أي سنة هجرية كان فتح مكة؟",
+      "answer": "الثامنة للهجرة",
+      "clue": {
+        "symbol": "🕋",
+        "text": "بعد أن نقضت قريش الصلح"
+      },
+      "source": "https://ar.wikipedia.org/wiki/فتح_مكة"
     }
   ],
   "lists": [

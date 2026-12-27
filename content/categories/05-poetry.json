@@ -12,7 +12,8 @@
       "clue": {
         "symbol": "🎙️",
         "text": "شاعر ↔ شاعر"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/شعر_نبطي"
     },
     {
       "points": 200,
@@ -21,7 +22,8 @@
       "clue": {
         "symbol": "🪶",
         "text": "؟  •  العجز"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/بيت_(شعر)"
     },
     {
       "points": 400,
@@ -48,7 +50,8 @@
       "clue": {
         "symbol": "🪕",
         "text": "اللعبونيات"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/شعر_نبطي"
     },
     {
       "points": 600,
@@ -57,7 +60,248 @@
       "clue": {
         "symbol": "🏔️",
         "text": "الطائف"
-      }
+      },
+      "source": "https://ar.wikipedia.org/wiki/بديوي_الوقداني"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم برنامج مسابقة الشعر النبطي اللي ينعرض من أبوظبي؟",
+      "answer": "شاعر المليون",
+      "clue": {
+        "symbol": "📺",
+        "text": "بدأ سنة ٢٠٠٦"
+      },
+      "source": "https://ar.wikipedia.org/wiki/شاعر_المليون"
+    },
+    {
+      "points": 200,
+      "question": "منو الشاعر الملقب بـ«دايم السيف»؟",
+      "answer": "الأمير خالد الفيصل",
+      "clue": {
+        "symbol": "🗡️",
+        "text": "كان أمير عسير ومكة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/خالد_الفيصل_بن_عبد_العزيز_آل_سعود"
+    },
+    {
+      "points": 200,
+      "question": "منو الشاعر الأمير الملقب بـ«مهندس الكلمة»؟",
+      "answer": "بدر بن عبدالمحسن",
+      "clue": {
+        "symbol": "🖋️",
+        "text": "كتب لطلال مداح ومحمد عبده"
+      },
+      "source": "https://ar.wikipedia.org/wiki/بدر_بن_عبد_المحسن_آل_سعود"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم الرقصة الحربية بالسيوف والطبول اللي تنقال فيها قصايد نبطية؟",
+      "answer": "العرضة",
+      "clue": {
+        "symbol": "⚔️",
+        "text": "بالأعياد والمناسبات الوطنية"
+      },
+      "source": "https://ar.wikipedia.org/wiki/عرضة_نجدية"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم زوجة الشاعر نمر بن عدوان اللي اشتهر بحبها؟",
+      "answer": "وضحا",
+      "clue": {
+        "symbol": "❤️",
+        "text": "من بني صخر"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نمر_بن_عدوان"
+    },
+    {
+      "points": 200,
+      "question": "منو الشاعر الملقب بـ«شاعر الوطن»، المشهور بقصايده وقت تحرير الكويت؟",
+      "answer": "خلف بن هذال",
+      "clue": {
+        "symbol": "🎙️",
+        "text": "لواء متقاعد بالحرس الوطني السعودي"
+      },
+      "source": "https://ar.wikipedia.org/wiki/خلف_بن_هذال"
+    },
+    {
+      "points": 200,
+      "question": "أكمل: «نحمد الله جت على ما ...»",
+      "answer": "تمنّى",
+      "clue": {
+        "symbol": "⚔️",
+        "text": "من ولي العرش جزل الوهايب"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نحمد_الله_جت_على_ما_تمنى_(قصيدة)"
+    },
+    {
+      "points": 200,
+      "question": "الشعر النبطي ينكتب بالفصحى ولا باللهجة؟",
+      "answer": "باللهجة (العامية)",
+      "clue": {
+        "symbol": "🗣️",
+        "text": "لهجات الجزيرة العربية"
+      },
+      "source": "https://ar.wikipedia.org/wiki/شعر_نبطي"
+    },
+    {
+      "points": 400,
+      "question": "من أي دولة الشاعر نمر بن عدوان؟",
+      "answer": "الأردن",
+      "clue": {
+        "symbol": "🐎",
+        "text": "شيخ من البلقاء"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نمر_بن_عدوان"
+    },
+    {
+      "points": 400,
+      "question": "وين توفي الشاعر محمد بن لعبون؟",
+      "answer": "الكويت",
+      "clue": {
+        "symbol": "📍",
+        "text": "سنة الطاعون"
+      },
+      "source": "https://ar.wikipedia.org/wiki/محمد_بن_لعبون"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم القبيلة اللي كان شيخها الشاعر الفارس راكان بن حثلين؟",
+      "answer": "العجمان",
+      "clue": {
+        "symbol": "🐎",
+        "text": "يرجع نسبهم إلى يام"
+      },
+      "source": "https://ar.wikipedia.org/wiki/راكان_بن_حثلين"
+    },
+    {
+      "points": 400,
+      "question": "منو الشاعر الكويتي الملقب بـ«شاعر الجيلين»؟",
+      "answer": "مرشد البذال",
+      "clue": {
+        "symbol": "🇰🇼",
+        "text": "باسمه مدرسة ثانوية بالرحاب"
+      },
+      "source": "https://ar.wikipedia.org/wiki/مرشد_البذال_الرشيدي"
+    },
+    {
+      "points": 400,
+      "question": "منو الشاعر الكويتي صاحب «يا هل الشرق»؟",
+      "answer": "فهد بورسلي",
+      "clue": {
+        "symbol": "🇰🇼",
+        "text": "ولد بفريج العاقول بشرق"
+      },
+      "source": "https://ar.wikipedia.org/wiki/فهد_بورسلي"
+    },
+    {
+      "points": 400,
+      "question": "منو الشاعر النجدي الملقب بـ«أمير الشعر الغزلي»؟",
+      "answer": "محسن الهزاني",
+      "clue": {
+        "symbol": "❤️",
+        "text": "كان أمير بلدة الحريق"
+      },
+      "source": "https://ar.wikipedia.org/wiki/محسن_بن_عثمان_الهزاني"
+    },
+    {
+      "points": 400,
+      "question": "منو الشاعر الملقب بـ«ملك الوصف»، صاحب ديوان «سمان الهرج»؟",
+      "answer": "سعد بن جدلان",
+      "clue": {
+        "symbol": "🖋️",
+        "text": "من بيشة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/سعد_بن_جدلان"
+    },
+    {
+      "points": 400,
+      "question": "شنو اسم مسرح أبوظبي اللي تنعرض منه أشهر مسابقة للشعر النبطي؟",
+      "answer": "مسرح شاطئ الراحة",
+      "clue": {
+        "symbol": "🎭",
+        "text": "اسمه على اسم شاطئ"
+      },
+      "source": "https://ar.wikipedia.org/wiki/شاعر_المليون"
+    },
+    {
+      "points": 600,
+      "question": "بأي بلدة نجدية ولد الشاعر حميدان الشويعر؟",
+      "answer": "القصب",
+      "clue": {
+        "symbol": "🌴",
+        "text": "إقليم الوشم"
+      },
+      "source": "https://ar.wikipedia.org/wiki/حميدان_الشويعر"
+    },
+    {
+      "points": 600,
+      "question": "شنو اسم قصيدة ابن لعبون المكتوبة كلها بحروف بدون نقط؟",
+      "answer": "المهملة",
+      "clue": {
+        "symbol": "✒️",
+        "text": "حوالي ٣٠ بيت"
+      },
+      "source": "https://ar.wikipedia.org/wiki/محمد_بن_لعبون"
+    },
+    {
+      "points": 600,
+      "question": "بأي مدينة سجن العثمانيون الشاعر راكان بن حثلين؟",
+      "answer": "نيش",
+      "clue": {
+        "symbol": "⛓️",
+        "text": "بصربيا حاليًا"
+      },
+      "source": "https://ar.wikipedia.org/wiki/راكان_بن_حثلين"
+    },
+    {
+      "points": 600,
+      "question": "بمناسبة أي حرب انقالت القصيدة الحماسية المشهورة «نحمد الله جت ...»؟",
+      "answer": "حرب الوديعة",
+      "clue": {
+        "symbol": "⚔️",
+        "text": "سنة ١٩٦٩"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نحمد_الله_جت_على_ما_تمنى_(قصيدة)"
+    },
+    {
+      "points": 600,
+      "question": "منو الشاعر صاحب القصيدة الحماسية المشهورة «نحمد الله جت ...»؟",
+      "answer": "عبدالرحمن بن سعد الصفيان",
+      "clue": {
+        "symbol": "🏰",
+        "text": "شاعر من الدرعية"
+      },
+      "source": "https://ar.wikipedia.org/wiki/نحمد_الله_جت_على_ما_تمنى_(قصيدة)"
+    },
+    {
+      "points": 600,
+      "question": "منو الشاعر العتيبي اللي وصفوه بـ«متنبي الشعر الشعبي»؟",
+      "answer": "بندر بن سرور",
+      "clue": {
+        "symbol": "🪶",
+        "text": "توفي بالبر قرب الدوادمي"
+      },
+      "source": "https://ar.wikipedia.org/wiki/بندر_بن_سرور"
+    },
+    {
+      "points": 600,
+      "question": "شنو اسم البحر النبطي اللي وزنه «مستفعلن مستفعلن فاعلاتن»؟",
+      "answer": "المسحوب",
+      "clue": {
+        "symbol": "🎵",
+        "text": "من أشهر بحور الشعر النبطي"
+      },
+      "source": "https://ar.wikipedia.org/wiki/بندر_بن_سرور"
+    },
+    {
+      "points": 600,
+      "question": "شنو مناسبة قصيدة «الاستغاثة» اللي مطلعها «دع لذيذ الكرى وانتبه ثم صلْ»؟",
+      "answer": "انقطاع المطر عن بلدة الحريق",
+      "clue": {
+        "symbol": "🤲",
+        "text": "بلدة نجدية • ٣ سنين صعبة"
+      },
+      "source": "https://ar.wikipedia.org/wiki/محسن_بن_عثمان_الهزاني"
     }
   ]
 }

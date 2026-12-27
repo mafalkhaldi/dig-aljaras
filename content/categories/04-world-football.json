@@ -9,31 +9,36 @@
       "points": 200,
       "question": "منو هاللاعب الأرجنتيني؟",
       "answer": "ليونيل ميسي",
-      "image": "photos/Lionel_Messi"
+      "image": "photos/Lionel_Messi",
+      "source": "https://en.wikipedia.org/wiki/Lionel_Messi"
     },
     {
       "points": 200,
       "question": "شنو منتخب هاللاعب؟",
       "answer": "البرتغال",
-      "image": "photos/Cristiano_Ronaldo"
+      "image": "photos/Cristiano_Ronaldo",
+      "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
     },
     {
       "points": 400,
       "question": "من أي نادٍ إيطالي انتقل هذا اللاعب إلى ريال مدريد سنة ٢٠٠١؟",
       "answer": "يوفنتوس",
-      "image": "photos/Zinedine_Zidane"
+      "image": "photos/Zinedine_Zidane",
+      "source": "https://en.wikipedia.org/wiki/Zinedine_Zidane"
     },
     {
       "points": 400,
       "question": "أي نادٍ إيطالي قاده هذا اللاعب لأول لقب دوري في تاريخه؟",
       "answer": "نابولي",
-      "image": "photos/Diego_Maradona"
+      "image": "photos/Diego_Maradona",
+      "source": "https://en.wikipedia.org/wiki/Diego_Maradona"
     },
     {
       "points": 600,
       "question": "منو هالنجم الهولندي صاحب الرقم ١٤؟",
       "answer": "يوهان كرويف",
-      "image": "photos/Johan_Cruyff"
+      "image": "photos/Johan_Cruyff",
+      "source": "https://en.wikipedia.org/wiki/Johan_Cruyff"
     },
     {
       "points": 600,
@@ -42,7 +47,248 @@
       "clue": {
         "symbol": "🏆",
         "text": "نهائي ماراكانا • ٢٠٢١"
-      }
+      },
+      "source": "https://en.wikipedia.org/wiki/2021_Copa_América"
+    },
+    {
+      "points": 200,
+      "question": "منو اللاعب البرازيلي الملقب بـ«الظاهرة»؟",
+      "answer": "رونالدو نازاريو",
+      "clue": {
+        "symbol": "🇧🇷",
+        "text": "لعب لبرشلونة وريال مدريد وإنتر"
+      },
+      "source": "https://en.wikipedia.org/wiki/Ronaldo_(Brazilian_footballer)"
+    },
+    {
+      "points": 200,
+      "question": "كم لاعب ينزل من كل فريق ببداية المباراة؟",
+      "answer": "١١",
+      "clue": {
+        "symbol": "⚽",
+        "text": "مع الحارس"
+      },
+      "source": "https://en.wikipedia.org/wiki/Association_football"
+    },
+    {
+      "points": 200,
+      "question": "شنو اسم النادي المصري الملقب بـ«نادي القرن» في أفريقيا؟",
+      "answer": "الأهلي",
+      "clue": {
+        "symbol": "🦅",
+        "text": "من القاهرة"
+      },
+      "source": "https://en.wikipedia.org/wiki/Al_Ahly_SC"
+    },
+    {
+      "points": 200,
+      "question": "أي منتخب يلقبونه بـ«السيليساو»؟",
+      "answer": "البرازيل",
+      "clue": {
+        "symbol": "💛",
+        "text": "قميص أصفر"
+      },
+      "source": "https://en.wikipedia.org/wiki/Brazil_national_football_team"
+    },
+    {
+      "points": 200,
+      "question": "لأي نادي سعودي انتقل كريستيانو رونالدو؟",
+      "answer": "النصر",
+      "clue": {
+        "symbol": "💛💙",
+        "text": "من الرياض"
+      },
+      "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo"
+    },
+    {
+      "points": 200,
+      "question": "لأي نادي راح ميسي لما طلع من برشلونة سنة ٢٠٢١؟",
+      "answer": "باريس سان جيرمان",
+      "clue": {
+        "symbol": "🗼",
+        "text": "الدوري الفرنسي"
+      },
+      "source": "https://en.wikipedia.org/wiki/Lionel_Messi"
+    },
+    {
+      "points": 200,
+      "question": "لأي منتخب يلعب محمد صلاح؟",
+      "answer": "مصر",
+      "clue": {
+        "symbol": "🇪🇬",
+        "text": "الفراعنة"
+      },
+      "source": "https://en.wikipedia.org/wiki/Mohamed_Salah"
+    },
+    {
+      "points": 200,
+      "question": "أي منتخب يلقبونه بـ«أسود الأطلس»؟",
+      "answer": "المغرب",
+      "clue": {
+        "symbol": "🦁",
+        "text": "رابع كأس العالم ٢٠٢٢"
+      },
+      "source": "https://en.wikipedia.org/wiki/Morocco_national_football_team"
+    },
+    {
+      "points": 400,
+      "question": "أي منتخب فاجأ الكل وفاز ببطولة أوروبا ٢٠٠٤؟",
+      "answer": "اليونان",
+      "clue": {
+        "symbol": "🏆",
+        "text": "النهائي بلشبونة"
+      },
+      "source": "https://en.wikipedia.org/wiki/UEFA_Euro_2004"
+    },
+    {
+      "points": 400,
+      "question": "أي منتخب فاز بكأس أمم أفريقيا ٢٠٢٣ على أرضه؟",
+      "answer": "كوت ديفوار (ساحل العاج)",
+      "clue": {
+        "symbol": "🐘",
+        "text": "لقبهم الأفيال"
+      },
+      "source": "https://en.wikipedia.org/wiki/2023_Africa_Cup_of_Nations"
+    },
+    {
+      "points": 400,
+      "question": "أي منتخب عربي فاز بكأس آسيا ٢٠٠٧؟",
+      "answer": "العراق",
+      "clue": {
+        "symbol": "🏆",
+        "text": "يونس محمود سجل بالنهائي"
+      },
+      "source": "https://en.wikipedia.org/wiki/2007_AFC_Asian_Cup"
+    },
+    {
+      "points": 400,
+      "question": "أي نادي إيطالي يلقبونه بـ«السيدة العجوز»؟",
+      "answer": "يوفنتوس",
+      "clue": {
+        "symbol": "⚪⚫",
+        "text": "من تورينو"
+      },
+      "source": "https://en.wikipedia.org/wiki/Juventus_FC"
+    },
+    {
+      "points": 400,
+      "question": "أي منتخب فاز ببطولة أوروبا ٢٠٢٤؟",
+      "answer": "إسبانيا",
+      "clue": {
+        "symbol": "🏆",
+        "text": "النهائي ببرلين ضد إنجلترا"
+      },
+      "source": "https://en.wikipedia.org/wiki/UEFA_Euro_2024"
+    },
+    {
+      "points": 400,
+      "question": "منو فاز بالكرة الذهبية سنة ٢٠١٨؟",
+      "answer": "لوكا مودريتش",
+      "clue": {
+        "symbol": "🥇",
+        "text": "كسر سيطرة ميسي ورونالدو"
+      },
+      "source": "https://en.wikipedia.org/wiki/2018_Ballon_d'Or"
+    },
+    {
+      "points": 400,
+      "question": "منو الحارس الوحيد اللي فاز بالكرة الذهبية؟",
+      "answer": "ليف ياشين",
+      "clue": {
+        "symbol": "🧤",
+        "text": "العنكبوت الأسود • ١٩٦٣"
+      },
+      "source": "https://en.wikipedia.org/wiki/Lev_Yashin"
+    },
+    {
+      "points": 400,
+      "question": "ملعب «لا بومبونيرا» لأي نادي أرجنتيني؟",
+      "answer": "بوكا جونيورز",
+      "clue": {
+        "symbol": "💙💛",
+        "text": "من بوينس آيرس"
+      },
+      "source": "https://en.wikipedia.org/wiki/La_Bombonera"
+    },
+    {
+      "points": 600,
+      "question": "أي منتخب فاز ببطولة أوروبا ١٩٩٢ مع إنه شارك بديل ليوغوسلافيا؟",
+      "answer": "الدنمارك",
+      "clue": {
+        "symbol": "🏆",
+        "text": "البطولة بالسويد"
+      },
+      "source": "https://en.wikipedia.org/wiki/UEFA_Euro_1992"
+    },
+    {
+      "points": 600,
+      "question": "أي منتخب فاز بأول بطولة لأمم أوروبا سنة ١٩٦٠؟",
+      "answer": "الاتحاد السوفيتي",
+      "clue": {
+        "symbol": "🏆",
+        "text": "النهائي بباريس"
+      },
+      "source": "https://en.wikipedia.org/wiki/1960_European_Nations'_Cup"
+    },
+    {
+      "points": 600,
+      "question": "أي منتخب فاز بأول كأس آسيا سنة ١٩٥٦؟",
+      "answer": "كوريا الجنوبية",
+      "clue": {
+        "symbol": "🏆",
+        "text": "البطولة بهونغ كونغ"
+      },
+      "source": "https://en.wikipedia.org/wiki/1956_AFC_Asian_Cup"
+    },
+    {
+      "points": 600,
+      "question": "منو اللاعب الأفريقي الوحيد اللي فاز بالكرة الذهبية؟",
+      "answer": "جورج ويا",
+      "clue": {
+        "symbol": "🥇",
+        "text": "صار رئيس دولة"
+      },
+      "source": "https://en.wikipedia.org/wiki/George_Weah"
+    },
+    {
+      "points": 600,
+      "question": "منو أول لاعب فاز بالكرة الذهبية سنة ١٩٥٦؟",
+      "answer": "ستانلي ماثيوز",
+      "clue": {
+        "symbol": "🥇",
+        "text": "إنجليزي • بلاكبول"
+      },
+      "source": "https://en.wikipedia.org/wiki/1956_Ballon_d'Or"
+    },
+    {
+      "points": 600,
+      "question": "بكم مليون يورو انتقل نيمار من برشلونة سنة ٢٠١٧؟",
+      "answer": "٢٢٢ مليون",
+      "clue": {
+        "symbol": "💶",
+        "text": "أغلى انتقال بالتاريخ وقتها"
+      },
+      "source": "https://en.wikipedia.org/wiki/Neymar"
+    },
+    {
+      "points": 600,
+      "question": "منو الحارس البرازيلي صاحب أكثر أهداف لحارس مرمى بالتاريخ؟",
+      "answer": "روجيرو سيني",
+      "clue": {
+        "symbol": "🧤",
+        "text": "أسطورة ساو باولو"
+      },
+      "source": "https://en.wikipedia.org/wiki/Rogério_Ceni"
+    },
+    {
+      "points": 600,
+      "question": "أي منتخب فاز بكأس أمم أفريقيا ٢٠١٢ لأول مرة بتاريخه؟",
+      "answer": "زامبيا",
+      "clue": {
+        "symbol": "🏆",
+        "text": "النهائي بليبرفيل"
+      },
+      "source": "https://en.wikipedia.org/wiki/2012_Africa_Cup_of_Nations"
     }
   ],
   "lists": [
